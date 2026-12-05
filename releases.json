@@ -1,6 +1,6 @@
 {
   "artist": "Echoes of the Fall",
-  "updatedAt": "2026-12-05T08:04:24.317Z",
+  "updatedAt": "2026-12-05T08:13:49.320Z",
   "albums": {
     "out-of-the-ashes": {
       "id": "out-of-the-ashes",
@@ -199,7 +199,7 @@
       "title": "East of Eden",
       "scripture": "Genesis 2–3 — Adam & Eve",
       "duration": "3:01",
-      "audioPath": "assets/audio/01_East_of_Eden.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/01_East_of_Eden.mp3",
       "riffRoot": 55,
       "tempo": 96,
       "lyrics": "[CHORUS]\nWE WERE MADE FOR THE GARDEN! NOW WE'RE RUNNING FROM THE LIGHT!\nWE TRADED ALL THE BEAUTY FOR A PROMISE BUILT ON LIES!\nNOW THE SHADOWS FALL AROUND US! AND THE WORLD WILL NEVER BE THE SAME!\nEAST OF EDEN, LOST AND BROKEN, CALLING OUT YOUR HOLY NAME!"
@@ -211,7 +211,7 @@
       "title": "Scarlet in the Ruins",
       "scripture": "Joshua 2 & 6 — Rahab & Jericho",
       "duration": "3:04",
-      "audioPath": "assets/audio/02_Scarlet_in_the_Ruins.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/02_Scarlet_in_the_Ruins.mp3",
       "riffRoot": 51.91,
       "tempo": 100,
       "lyrics": "[CHORUS]\nLET THE WALLS COME CRASHING DOWN! LET THE EARTH BENEATH US SHAKE!\nTHOUGH THE KINGDOMS FALL AROUND ME, YOUR PROMISE WILL NOT BREAK!\nA SCARLET CORD AGAINST THE DARKNESS! A SIGN OF MERCY IN THE STORM!\nWHEN THE WALLS OF JERICHO FALL, LET YOUR PROMISE LEAD US HOME!"
@@ -223,7 +223,7 @@
       "title": "The Sword of the Lord",
       "scripture": "Judges 6–7 — Gideon's 300",
       "duration": "3:03",
-      "audioPath": "assets/audio/03_The_Sword_of_the_Lord.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/03_The_Sword_of_the_Lord.mp3",
       "riffRoot": 55,
       "tempo": 104,
       "lyrics": "Three hundred torches hidden in shattered clay,\nThree hundred trumpets splitting the midnight air.\nNot by might, not by numbers—\nThe sword of the Lord and of Gideon!"
@@ -235,7 +235,7 @@
       "title": "Let the Pillars Fall",
       "scripture": "Judges 13–16 — Samson",
       "duration": "3:00",
-      "audioPath": "assets/audio/04_Let_the_Pillars_Fall.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/04_Let_the_Pillars_Fall.mp3",
       "riffRoot": 55,
       "tempo": 100,
       "lyrics": "[CHORUS]\nI WAS STRONG ENOUGH TO BREAK THE CHAINS! BUT TOO BLIND TO SEE MY FALL!\nI COULD TEAR THE GATES FROM THE CITY! BUT COULD NOT SAVE MY SOUL!\n\n[BREAKDOWN]\nONE HAND ON THE STONE! ONE PRAYER BEFORE THE THRONE!\nLET THE PILLARS FALL!"
@@ -247,7 +247,7 @@
       "title": "Five Smooth Stones",
       "scripture": "1 Samuel 17 — David & Goliath",
       "duration": "3:01",
-      "audioPath": "assets/audio/05_Five_Smooth_Stones.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/05_Five_Smooth_Stones.mp3",
       "riffRoot": 55,
       "tempo": 98,
       "lyrics": "[CHORUS — THE BATTLE BELONGS]\nI WILL NOT FEAR THE GIANT! THOUGH THE MOUNTAINS SHAKE BENEATH MY FEET!\nI STAND UPON THE PROMISE! NOT BY MY STRENGTH, BUT BY THE KING!\nYOU COME AGAINST ME ARMED WITH IRON—\nBUT THE BATTLE IS THE LORD'S!"
@@ -259,7 +259,7 @@
       "title": "Answer by Fire",
       "scripture": "1 Kings 18 — Elijah on Mount Carmel",
       "duration": "3:02",
-      "audioPath": "assets/audio/06_Answer_By_Fire.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/06_Answer_By_Fire.mp3",
       "riffRoot": 58.27,
       "tempo": 100,
       "lyrics": "[CHORUS]\nANSWER BY FIRE! LET THE HEAVENS TESTIFY!\nLET THE NATIONS SEE YOUR GLORY, LET YOUR TRUTH ILLUMINATE THE SKY!\nNOT BY THE STRENGTH OF MORTAL HANDS! NOT BY IDOLS MADE OF STONE!\nLET THE FIRE FALL FROM HEAVEN, THAT THE WORLD MAY KNOW YOU ALONE!"
@@ -271,7 +271,7 @@
       "title": "Mercy in the Deep",
       "scripture": "Jonah 1–4 — Nineveh & the Great Fish",
       "duration": "3:04",
-      "audioPath": "assets/audio/07_Mercy_in_the_Deep.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/07_Mercy_in_the_Deep.mp3",
       "riffRoot": 49,
       "tempo": 96,
       "lyrics": "I thought that I could flee Your presence,\nEscape the calling of Your hand.\nBut You command the raging waters—\nSalvation belongs to the Lord!"
@@ -283,7 +283,7 @@
       "title": "The Fourth in the Fire",
       "scripture": "Daniel 3 — Shadrach, Meshach & Abednego",
       "duration": "3:03",
-      "audioPath": "assets/audio/08_The_Fourth_in_the_fire.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/08_The_Fourth_in_the_fire.mp3",
       "riffRoot": 55,
       "tempo": 102,
       "lyrics": "Seven times hotter the furnace roars,\nYet we will not bow to the golden statue.\nEven if He does not deliver us—we will not bow.\nLook into the flames: there is a Fourth walking unbound!"
@@ -295,7 +295,7 @@
       "title": "From the Four Winds",
       "scripture": "Ezekiel 37:1–14 — Valley of Dry Bones",
       "duration": "3:02",
-      "audioPath": "assets/audio/09_From_the_Four_Winds.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/09_From_the_Four_Winds.mp3",
       "riffRoot": 51.91,
       "tempo": 98,
       "lyrics": "Son of man, can these dry bones live?\nProphesy to the breath from the four winds!\nSinew and flesh rising out of the dust—\nBreath of the living God awakens a vast army."
@@ -307,7 +307,7 @@
       "title": "Lions at Daybreak",
       "scripture": "Daniel 6 — The Lions' Den",
       "duration": "3:04",
-      "audioPath": "assets/audio/10_Lions_at_Daybreak.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/10_Lions_at_Daybreak.mp3",
       "riffRoot": 55,
       "tempo": 100,
       "lyrics": "Windows open toward Jerusalem despite the royal decree.\nThrown into the den, sealed behind a stone.\nAt daybreak the king calls out—\n\"My God sent His angel and shut the lions' mouths!\""
@@ -319,7 +319,7 @@
       "title": "If I Perish",
       "scripture": "Esther 1–10 — For Such a Time as This",
       "duration": "3:01",
-      "audioPath": "assets/audio/11_If_I_Perish.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/11_If_I_Perish.mp3",
       "riffRoot": 58.27,
       "tempo": 100,
       "lyrics": "[CHORUS]\nFOR SUCH A TIME AS THIS! I WILL NOT BE SILENT!\nTHOUGH I WALK INTO THE FIRE, THOUGH THE KING MAY TAKE MY LIFE!\nIF I PERISH, I SHALL PERISH! FOR SUCH A TIME AS THIS!"
@@ -331,7 +331,7 @@
       "title": "The Borrowed Grave",
       "scripture": "Matthew 27–28; John 19–20 — Resurrection",
       "duration": "3:00",
-      "audioPath": "assets/audio/12_The_Borrowed_Grave.mp3",
+      "audioPath": "assets/audio/echoes-of-the-fall/12_The_Borrowed_Grave.mp3",
       "riffRoot": 55,
       "tempo": 100,
       "lyrics": "Three crosses silhouetted against a torn sky,\nA heavy stone rolled away at dawn.\nThe grave could not hold Him—\nHe is risen, and the final echo of the Fall is broken forever."
