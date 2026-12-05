@@ -1,674 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Echoes of the Fall · Official Release Archive</title>
-  <meta name="description" content="Official streaming release archive for Echoes of the Fall — gothic progressive & biblical alternative metal." />
+  <meta name="description" content="Official streaming release archive for Echoes of the Fall — gothic progressive &amp; biblical alternative metal." />
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-void: #080607;
-      --bg-obsidian: #0f0b0c;
-      --bg-card: #140e10;
-      --bg-elevated: #1c1315;
-      --parchment-light: #efe3cb;
-      --parchment-mid: #cbb897;
-      --parchment-muted: #8f7e69;
-      --crimson-deep: #5e0d12;
-      --crimson-mid: #8f141b;
-      --crimson-bright: #b91e27;
-      --crimson-glow: rgba(168, 22, 31, 0.34);
-      --border-subtle: #2c1b1d;
-      --border-crimson: #6a171c;
-      --font-display: "Cinzel Decorative", "Cinzel", Georgia, serif;
-      --font-heading: "Cinzel", Georgia, serif;
-      --font-body: "Crimson Pro", Georgia, "Times New Roman", serif;
-      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --accent-primary: #991b1b;
+      --accent-glow: rgba(153, 27, 27, 0.42);
+      --accent-border: rgba(231, 215, 189, 0.24);
+      --accent-highlight: #e7d7bd;
+      --wash-tint: rgba(69, 10, 10, 0.46);
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    body[data-theme="out-of-the-ashes"] {
+      --accent-primary: #b45309;
+      --accent-glow: rgba(180, 83, 9, 0.42);
+      --accent-border: rgba(251, 191, 36, 0.26);
+      --accent-highlight: #f3e4c6;
+      --wash-tint: rgba(88, 28, 12, 0.46);
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg-void);
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: var(--font-body);
-      color: var(--parchment-light);
-      background-color: var(--bg-void);
-      padding-bottom: 108px;
-      line-height: 1.55;
+      min-height: 100%;
+      background-color: #090707;
+      color: #f3e7d3;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
-      position: relative;
     }
 
-    .bg-cover-backdrop {
-      position: fixed;
-      inset: -30px;
-      z-index: -2;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      filter: blur(28px) saturate(1.15) brightness(0.24);
-      transform: scale(1.06);
-      transition: background-image 0.5s ease;
-      pointer-events: none;
+    .font-gothic {
+      font-family: 'Cinzel', Georgia, serif;
     }
 
-    .bg-cover-scrim {
+    .font-serif-lore {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+    }
+
+    /* Full-Viewport Crossfading Album Cover Backdrop */
+    #bgStage {
       position: fixed;
       inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 75% 420px at 50% 90px, rgba(128, 16, 22, 0.34) 0%, rgba(16, 7, 9, 0.72) 60%, rgba(8, 6, 7, 0.92) 100%);
+      z-index: 0;
+      overflow: hidden;
+      background-color: #080606;
       pointer-events: none;
     }
 
-    a {
-      color: var(--parchment-light);
-      text-decoration: none;
+    .bg-art-layer {
+      position: absolute;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 950ms cubic-bezier(0.22, 1, 0.36, 1), transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+      filter: saturate(1.12) contrast(1.06) brightness(0.68);
     }
 
-    button, input, textarea, select {
-      font-family: inherit;
+    .bg-art-layer.is-active {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    button {
-      cursor: pointer;
+    .bg-atmospheric-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(12, 9, 9, 0.18) 0%, rgba(9, 7, 7, 0.68) 62%, rgba(6, 5, 5, 0.92) 100%),
+        linear-gradient(180deg, rgba(8, 6, 6, 0.72) 0%, var(--wash-tint) 42%, rgba(7, 5, 6, 0.95) 92%);
+      transition: background 900ms ease;
     }
 
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(10, 7, 8, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.88), inset 0 -140px 180px rgba(5, 4, 4, 0.96);
     }
 
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 11px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+    .bg-parchment-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      background-image: radial-gradient(#f3e7d3 0.75px, transparent 0.75px), radial-gradient(#991b1b 0.75px, #090707 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      mix-blend-mode: overlay;
     }
 
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+    /* Frosted Obsidian Glass Panels */
+    .obsidian-glass {
+      background: rgba(13, 10, 10, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 231, 211, 0.08);
+      transition: border-color 600ms ease, box-shadow 600ms ease;
     }
 
-    .header-badge-box {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-      background: linear-gradient(145deg, #3c090d 0%, #7d1118 60%, #45090d 100%);
-      border: 1px solid var(--crimson-bright);
-      border-radius: 6px;
-      padding: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 14px rgba(143, 20, 27, 0.45);
-      overflow: hidden;
+    .obsidian-glass-strong {
+      background: rgba(11, 8, 9, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
     }
 
-    .header-badge-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      mix-blend-mode: lighten;
-      display: block;
+    .accent-btn {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, #5c0f0f 100%);
+      border: 1px solid rgba(243, 231, 211, 0.34);
+      box-shadow: 0 10px 28px var(--accent-glow);
+      transition: transform 180ms ease, box-shadow 250ms ease, filter 200ms ease;
     }
 
-    .brand-title-group {
-      min-width: 0;
+    .accent-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px var(--accent-glow);
     }
 
-    .brand-name {
-      font-family: var(--font-heading);
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--parchment-light);
-      line-height: 1.15;
+    .accent-btn:active {
+      transform: translateY(0);
     }
 
-    .brand-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--parchment-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    /* Album Switcher Card */
+    .album-pill {
+      background: rgba(15, 11, 11, 0.64);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(231, 215, 189, 0.16);
+      transition: all 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .album-pill:hover {
+      background: rgba(24, 17, 17, 0.78);
+      border-color: rgba(231, 215, 189, 0.36);
+      transform: translateY(-2px);
     }
 
-    .pill-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 11px;
-      border: 1px solid var(--border-crimson);
-      background: rgba(143, 20, 27, 0.18);
-      color: var(--parchment-mid);
-      border-radius: 999px;
+    .album-pill.active {
+      background: rgba(26, 15, 15, 0.86);
+      border-color: var(--accent-highlight);
+      box-shadow: 0 14px 36px var(--accent-glow), inset 0 0 0 1px rgba(243, 231, 211, 0.14);
     }
 
-    .btn-studio-open {
-      display: none;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      font-family: var(--font-heading);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, var(--crimson-bright), var(--crimson-mid));
-      color: #fff6ea;
-      border: 1px solid #d94c54;
-      border-radius: 6px;
-      box-shadow: 0 2px 14px rgba(185, 30, 39, 0.45);
-    }
-
-    .btn-studio-open:hover {
-      filter: brightness(1.1);
-    }
-
-    body.studio-active .btn-studio-open {
-      display: inline-flex;
-    }
-
-    /* Centered Crest Hero */
-    .crest-banner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .crest-hero-logo {
-      width: min(210px, 52vw);
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: lighten;
-      filter: drop-shadow(0 0 26px rgba(185, 30, 39, 0.35));
-    }
-
-    .crest-tagline {
-      max-width: 62ch;
-      font-size: 1.04rem;
-      color: var(--parchment-mid);
-    }
-
-    .crest-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .crest-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--parchment-mid);
-    }
-
-    .crest-pill.accent {
-      border-color: var(--border-crimson);
-      background: rgba(143, 20, 27, 0.22);
-      color: #f4b7b7;
-    }
-
-    /* Main Layout */
-    .portal-shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 8px 20px 40px;
-    }
-
-    /* Controls Bar: Album Switcher Pills + Search */
-    .controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .release-switcher {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .release-tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 15px;
-      background: var(--bg-card);
-      color: var(--parchment-mid);
-      border: 1px solid var(--border-subtle);
-      border-radius: 7px;
-      font-family: var(--font-heading);
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      transition: all 0.16s ease;
-    }
-
-    .release-tab-btn:hover {
-      border-color: var(--border-crimson);
-      color: var(--parchment-light);
-    }
-
-    .release-tab-btn.active {
-      background: linear-gradient(180deg, var(--crimson-bright), var(--crimson-mid));
-      color: #fff8ee;
-      border-color: #d6454d;
-      box-shadow: 0 4px 16px rgba(143, 20, 27, 0.45);
-    }
-
-    .release-tab-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: 3px;
-      object-fit: cover;
-      border: 1px solid rgba(239, 227, 203, 0.35);
-    }
-
-    .search-box {
-      padding: 9px 14px;
-      min-width: 250px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 7px;
-      color: var(--parchment-light);
-      font-size: 0.94rem;
-    }
-
-    .search-box:focus {
-      outline: none;
-      border-color: var(--crimson-bright);
-    }
-
-    .search-box::placeholder {
-      color: var(--parchment-muted);
-    }
-
-    /* Album Hero Card */
-    .album-hero {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 28px;
-      padding: 24px;
-      background: linear-gradient(155deg, #160e10 0%, #0e0a0b 100%);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(239, 227, 203, 0.06);
-      border-radius: 10px;
-      margin-bottom: 22px;
-    }
-
-    .hero-cover-frame {
-      position: relative;
-      background: #090607;
-      border: 2px solid var(--parchment-mid);
-      border-radius: 6px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
-    }
-
-    .hero-cover-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .hero-kicker-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .hero-kicker-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      border-radius: 4px;
-      background: rgba(143, 20, 27, 0.35);
-      border: 1px solid var(--border-crimson);
-      color: #f5c2c2;
-    }
-
-    .hero-kicker-sub {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--parchment-muted);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      color: var(--parchment-light);
-      letter-spacing: 0.03em;
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
-
-    .hero-subtitle {
-      font-size: 1.06rem;
-      font-style: italic;
-      color: var(--parchment-mid);
-      border-left: 2px solid var(--crimson-bright);
-      padding-left: 14px;
-      max-width: 72ch;
-    }
-
-    .hero-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .spec-chip {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      background: rgba(239, 227, 203, 0.05);
-      border: 1px solid rgba(203, 184, 151, 0.22);
-      border-radius: 4px;
-      color: var(--parchment-mid);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      background: linear-gradient(180deg, var(--crimson-bright), var(--crimson-mid));
-      color: #fff8ee;
-      border: 1px solid #d6454d;
-      border-radius: 6px;
-      font-family: var(--font-heading);
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      box-shadow: 0 4px 16px rgba(143, 20, 27, 0.45);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      background: var(--bg-elevated);
-      color: var(--parchment-light);
-      border: 1px solid rgba(203, 184, 151, 0.35);
-      border-radius: 6px;
-      font-family: var(--font-heading);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--parchment-light);
-      background: #281b1e;
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      background: transparent;
-      color: var(--parchment-mid);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      font-family: var(--font-heading);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(143, 20, 27, 0.22);
-      border-color: var(--crimson-bright);
-      color: var(--parchment-light);
-    }
-
-    /* Tracklist Card */
-    .catalog-card {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    .catalog-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 14px 20px;
-      background: linear-gradient(90deg, #170e10 0%, #241114 100%);
-      border-bottom: 1px solid var(--border-crimson);
-    }
-
-    .catalog-header h2 {
-      font-family: var(--font-heading);
-      font-size: 0.98rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--parchment-light);
-    }
-
-    .track-list {
-      list-style: none;
-    }
-
+    /* Track Row Hover & Active State */
     .track-row {
-      display: grid;
-      grid-template-columns: 40px 48px 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 20px;
-      border-bottom: 1px solid rgba(203, 184, 151, 0.08);
-      transition: background 0.15s ease;
-    }
-
-    .track-row:last-child {
-      border-bottom: none;
+      background: rgba(16, 12, 12, 0.52);
+      border: 1px solid rgba(231, 215, 189, 0.1);
+      transition: all 220ms ease;
     }
 
     .track-row:hover {
-      background: rgba(143, 20, 27, 0.11);
+      background: rgba(28, 19, 19, 0.76);
+      border-color: rgba(231, 215, 189, 0.28);
+      transform: translateX(3px);
     }
 
     .track-row.is-playing {
-      background: linear-gradient(90deg, rgba(185, 30, 39, 0.24), rgba(20, 14, 16, 0.6));
-      border-left: 3px solid var(--crimson-bright);
-      padding-left: 17px;
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.42) 0%, rgba(20, 14, 14, 0.82) 100%);
+      border-color: var(--accent-highlight);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
     }
 
-    .track-num {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--parchment-muted);
-      text-align: center;
+    /* Studio Mode Gating (?studio=1) */
+    .studio-only {
+      display: none !important;
     }
 
-    .track-art-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 4px;
-      object-fit: cover;
-      border: 1px solid rgba(203, 184, 151, 0.3);
-      background: #090607;
+    body.studio-active .studio-only {
+      display: inline-flex !important;
     }
 
-    .track-main {
-      min-width: 0;
+    body.studio-active .studio-only-flex {
+      display: flex !important;
     }
 
-    .track-title-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .track-title {
-      font-family: var(--font-heading);
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--parchment-light);
-    }
-
-    .track-scripture {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 3px;
-      background: rgba(143, 20, 27, 0.28);
-      color: #f2bdbd;
-      border: 1px solid var(--border-crimson);
-    }
-
-    .track-sub {
-      font-size: 0.94rem;
-      color: var(--parchment-mid);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-path-hint {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--parchment-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .btn-icon {
-      padding: 6px 11px;
-      font-family: var(--font-heading);
-      font-size: 0.73rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      border-radius: 5px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--parchment-light);
-    }
-
-    .btn-icon:hover {
-      background: var(--crimson-mid);
-      border-color: var(--crimson-bright);
-      color: #fff;
-    }
-
-    .btn-icon.synth-btn {
-      border-color: rgba(203, 184, 151, 0.3);
-      color: var(--parchment-mid);
-    }
-
-    .btn-icon.synth-btn.active {
-      background: var(--crimson-bright);
-      color: #fff;
-      border-color: #e45e65;
-    }
-
-    /* Lyrics & Notes Drawer (Obsidian + Parchment Accent Card) */
+    /* Slide-over Lyrics Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 2, 3, 0.76);
-      z-index: 70;
+      z-index: 45;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
       display: none;
       justify-content: flex-end;
     }
@@ -677,543 +212,389 @@
       display: flex;
     }
 
-    .drawer-panel {
-      width: min(560px, 100vw);
-      height: 100%;
-      background: var(--bg-obsidian);
-      border-left: 2px solid var(--crimson-mid);
-      box-shadow: -12px 0 44px rgba(0, 0, 0, 0.8);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .drawer-head {
-      padding: 18px 22px;
-      background: linear-gradient(90deg, #160c0e, #251013);
-      color: var(--parchment-light);
-      border-bottom: 1px solid var(--border-crimson);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .drawer-body {
-      padding: 22px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .drawer-section-title {
-      font-family: var(--font-heading);
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #e58e93;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 5px;
-      margin-bottom: 8px;
-    }
-
-    .lyrics-block {
-      white-space: pre-wrap;
-      font-size: 1.05rem;
-      line-height: 1.68;
-      color: #1c1310;
-      background: linear-gradient(180deg, #f2e6cf 0%, #e4d3b3 100%);
-      border: 1px solid var(--parchment-mid);
-      border-radius: 6px;
-      padding: 16px;
-      box-shadow: inset 0 0 24px rgba(92, 62, 42, 0.18);
-    }
-
-    .notes-block {
-      font-size: 1.02rem;
-      color: var(--parchment-light);
-      background: var(--bg-card);
-      border-left: 3px solid var(--crimson-bright);
-      padding: 12px 14px;
-      border-radius: 0 6px 6px 0;
-    }
-
-    /* Sticky Bottom Player */
-    .player-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
-      background: rgba(10, 7, 8, 0.96);
-      backdrop-filter: blur(12px);
-      color: var(--parchment-light);
-      border-top: 1px solid var(--border-crimson);
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.75);
-      padding: 10px 20px;
-    }
-
-    .player-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 280px 1fr 220px;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .player-track-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .player-art {
-      width: 46px;
-      height: 46px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--parchment-mid);
-      background: #090607;
-      flex-shrink: 0;
-    }
-
-    .player-meta {
-      min-width: 0;
-    }
-
-    .player-title {
-      font-family: var(--font-heading);
-      font-size: 0.92rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-status {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--parchment-mid);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-status.is-error {
-      color: #ff8e8e;
-    }
-
-    .player-center {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .player-buttons {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .p-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 6px 12px;
-      background: var(--bg-elevated);
-      color: var(--parchment-light);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      font-family: var(--font-heading);
-      font-size: 0.74rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .p-btn svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-      display: block;
-    }
-
-    .p-btn.icon-only {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 50%;
-    }
-
-    .p-btn:hover {
-      border-color: var(--parchment-mid);
-      background: #271a1d;
-    }
-
-    .p-btn.play-main {
-      background: linear-gradient(180deg, var(--crimson-bright), var(--crimson-mid));
-      border-color: #e45e65;
-      color: #fff;
-      font-weight: 700;
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      border-radius: 999px;
-      box-shadow: 0 0 14px rgba(185, 30, 39, 0.45);
-    }
-
-    .p-btn.synth-active {
-      background: var(--crimson-mid);
-      border-color: #e45e65;
-      color: #fff;
-    }
-
-    .scrubber-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--parchment-muted);
-    }
-
-    .scrubber-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--crimson-bright);
-      cursor: pointer;
-    }
-
-    .player-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .player-right input[type="range"] {
-      width: 90px;
-      accent-color: var(--crimson-bright);
-    }
-
-    /* Studio Modal (?studio=1 only) */
+    /* Studio Modal */
     .studio-modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 80;
-      background: rgba(4, 2, 3, 0.84);
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 1rem;
     }
 
     .studio-modal-backdrop.open {
       display: flex;
     }
 
-    .studio-modal {
-      width: min(1040px, 100%);
-      max-height: 92vh;
-      background: var(--bg-obsidian);
-      color: var(--parchment-light);
-      border: 2px solid var(--crimson-mid);
-      border-radius: 8px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .studio-modal-head {
-      padding: 14px 20px;
-      background: #170e10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-crimson);
-    }
-
-    .studio-tabs {
-      display: flex;
-      gap: 6px;
-      padding: 10px 20px;
-      background: #120b0c;
-      border-bottom: 1px solid var(--border-subtle);
-      flex-wrap: wrap;
-    }
-
-    .studio-tab-btn {
-      padding: 7px 14px;
-      font-family: var(--font-heading);
-      font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: transparent;
-      color: var(--parchment-mid);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-    }
-
-    .studio-tab-btn.active {
-      background: var(--crimson-mid);
-      color: #fff;
-      border-color: #e45e65;
-    }
-
-    .studio-body {
-      padding: 20px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
     .studio-pane {
       display: none;
-      flex-direction: column;
-      gap: 16px;
     }
 
     .studio-pane.active {
-      display: flex;
+      display: block;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+    .studio-tab-btn.active {
+      background: rgba(127, 29, 29, 0.65);
+      color: #fef3c7;
+      border-color: rgba(253, 230, 138, 0.3);
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .studio-input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.75rem;
+      background: rgba(6, 5, 5, 0.78);
+      border: 1px solid rgba(231, 215, 189, 0.2);
+      color: #fef3c7;
+      font-size: 0.8rem;
+      outline: none;
     }
 
-    .field-group label {
-      font-family: var(--font-heading);
-      font-size: 0.74rem;
+    .studio-input:focus {
+      border-color: rgba(253, 230, 138, 0.55);
+    }
+
+    .studio-label {
+      display: block;
+      font-size: 0.6875rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--parchment-mid);
-      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(254, 243, 199, 0.7);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
     }
 
-    .field-group input,
-    .field-group select,
-    .field-group textarea {
-      padding: 8px 10px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      background: #1a1214;
-      color: var(--parchment-light);
-      font-size: 0.95rem;
+    .player-status.is-error {
+      color: #fca5a5;
     }
 
-    .field-group textarea {
-      min-height: 110px;
-      resize: vertical;
-      line-height: 1.5;
+    .synth-active {
+      background: rgba(180, 83, 9, 0.35) !important;
+      border-color: rgba(251, 191, 36, 0.55) !important;
+      color: #fde68a !important;
     }
 
-    .studio-box {
-      padding: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
+    /* Equalizer Bars Animation */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
     }
 
-    .upload-queue-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 200px;
-      overflow-y: auto;
-      margin-top: 8px;
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.75s ease-in-out infinite;
     }
 
-    .upload-queue-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 6px 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
+    .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.12s; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(10, 8, 8, 0.85);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(153, 27, 27, 0.65);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(185, 28, 28, 0.9);
     }
 
-    .studio-log {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      background: #070506;
-      color: var(--parchment-light);
-      border: 1px solid var(--border-subtle);
-      padding: 12px;
-      border-radius: 5px;
-      max-height: 180px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-    }
-
-    @media (max-width: 900px) {
-      .album-hero {
-        grid-template-columns: 1fr;
-      }
-      .hero-cover-frame {
-        max-width: 300px;
-      }
-      .player-inner {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .player-right {
-        justify-content: space-between;
-      }
-      body {
-        padding-bottom: 175px;
-      }
-    }
-
-    @media (max-width: 620px) {
-      .track-row {
-        grid-template-columns: 30px 1fr;
-      }
-      .track-art-thumb {
-        display: none;
-      }
-      .track-controls {
-        grid-column: 1 / -1;
-        justify-content: flex-start;
-      }
+    input[type="range"] {
+      accent-color: #dc2626;
     }
   </style>
 </head>
-<body>
-  <div id="bgCoverBackdrop" class="bg-cover-backdrop" aria-hidden="true"></div>
-  <div class="bg-cover-scrim" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-lockup">
-        <div class="header-badge-box" title="Echoes of the Fall Crest">
-          <img id="headerLogoImg" src="./assets/logo.png" alt="Echoes of the Fall Crest" />
-          <svg id="headerLogoFallback" viewBox="0 0 100 100" style="display:none;width:100%;height:100%;" aria-hidden="true">
-            <rect width="100" height="100" fill="#180809" />
-            <path d="M50 10 L58 34 L82 34 L62 48 L70 86 L50 64 L30 86 L38 48 L18 34 L42 34 Z" fill="#a61b22" stroke="#efe3cb" stroke-width="2.5"/>
-            <path d="M50 22 V78 M36 42 H64" stroke="#efe3cb" stroke-width="4" stroke-linecap="round"/>
-          </svg>
+<body data-theme="echoes-of-the-fall" class="antialiased selection:bg-red-900 selection:text-amber-100">
+
+  <!-- Full-Viewport Crossfading Album Cover Backdrop -->
+  <div id="bgStage" aria-hidden="true">
+    <div id="bgLayerA" class="bg-art-layer is-active"></div>
+    <div id="bgLayerB" class="bg-art-layer"></div>
+    <div class="bg-atmospheric-wash"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-parchment-grain"></div>
+  </div>
+
+  <!-- Main Foreground Application Shell -->
+  <div class="relative z-10 min-h-screen flex flex-col pb-36">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-amber-100/15 bg-black/55 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3 group min-w-0">
+          <div class="header-badge-box" title="Echoes of the Fall Crest" style="width: 44px; height: 44px; border: 1px solid #991b1b; background: rgba(127, 29, 29, 0.32); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 3px; flex-shrink: 0; overflow: hidden; box-shadow: 0 0 18px rgba(153, 27, 27, 0.35);">
+            <img id="headerLogoImg" src="./assets/logo.png" alt="Echoes of the Fall Crest" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+            <svg id="headerLogoFallback" viewBox="0 0 100 100" style="display:none;width:100%;height:100%;" aria-hidden="true">
+              <rect width="100" height="100" fill="#180809" />
+              <path d="M50 10 L58 34 L82 34 L62 48 L70 86 L50 64 L30 86 L38 48 L18 34 L42 34 Z" fill="#a61b22" stroke="#efe3cb" stroke-width="2.5"/>
+              <path d="M50 22 V78 M36 42 H64" stroke="#efe3cb" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-gothic text-xs sm:text-sm md:text-base font-extrabold tracking-wider text-amber-100 truncate">
+              Echoes of the Fall <span class="text-red-400/90 mx-1">·</span> <span class="text-amber-200/80 font-semibold">Official Release Archive</span>
+            </div>
+            <p class="text-[11px] text-amber-100/60 tracking-widest uppercase truncate">
+              Biblical Progressive &amp; Gothic Alternative Metal
+            </p>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-black/50 text-amber-200/80 border border-amber-100/15">
+            Biblical Alt-Metal
+          </span>
+          <span class="studio-only items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-amber-500/20 text-amber-200 border border-amber-400/40">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            Studio Mode
+          </span>
+          <button
+            id="openStudioBtn"
+            type="button"
+            class="studio-only items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide text-amber-100 accent-btn cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+            </svg>
+            <span>Release Manager</span>
+          </button>
         </div>
-        <div class="brand-title-group">
-          <div class="brand-name">Echoes of the Fall</div>
-          <div class="brand-eyebrow">Official Release Archive</div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
+
+      <!-- Hero Band Emblem & Album Switcher Strip -->
+      <section class="flex flex-col items-center text-center space-y-5" aria-label="Band Overview">
+        <div class="w-full max-w-xs sm:max-w-sm md:max-w-md flex flex-col items-center justify-center pt-1">
+          <img
+            id="heroLogoImg"
+            src="./assets/logo.png"
+            alt="Echoes of the Fall Official Logo"
+            class="max-h-36 sm:max-h-44 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.92)]"
+          />
         </div>
-      </div>
 
-      <div class="header-actions">
-        <span class="pill-tag">Drop A · Biblical Alt-Metal</span>
-        <button id="openStudioBtn" class="btn-studio-open" type="button">+ Release Manager</button>
-      </div>
-    </div>
-  </header>
+        <p class="font-serif-lore text-base sm:text-lg text-amber-100/80 max-w-2xl leading-relaxed">
+          Biblical progressive metal, gothic alternative metal, and cinematic concept albums—chronological journeys from ruin and judgment to deliverance and the return of the King.
+        </p>
 
-  <section class="crest-banner" aria-label="Band Overview">
-    <img id="heroLogoImg" class="crest-hero-logo" src="./assets/logo.png" alt="Echoes of the Fall Logo" />
-    <p class="crest-tagline">
-      Biblical progressive metal, gothic alternative metal, and Drop-A cinematic concept albums—chronological journeys from ruin and judgment to deliverance and the return of the King.
-    </p>
-    <div class="crest-pills">
-      <span class="crest-pill">2 Releases</span>
-      <span class="crest-pill">26 Tracks</span>
-      <span class="crest-pill accent">Drop-A · Cinematic Metal</span>
-    </div>
-  </section>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-black/50 text-amber-100/80 border border-amber-100/15">2 Releases</span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-black/50 text-amber-100/80 border border-amber-100/15">26 Tracks</span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-red-950/70 text-amber-200 border border-amber-200/25">Cinematic Metal</span>
+        </div>
 
-  <main class="portal-shell">
-    <div class="controls-bar">
-      <section id="releaseSwitcher" class="release-switcher" aria-label="Album Releases"></section>
-      <input id="trackSearchInput" class="search-box" type="search" placeholder="Search tracks or scripture..." aria-label="Filter tracks" />
-    </div>
+        <!-- Album Switcher Cards -->
+        <div class="w-full max-w-3xl pt-2">
+          <div class="text-[11px] uppercase tracking-[0.24em] text-amber-200/70 font-semibold mb-3">
+            Select Release · Backdrop &amp; Archive Synchronized
+          </div>
+          <section id="releaseSwitcher" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" aria-label="Album Releases"></section>
+        </div>
+      </section>
 
-    <section id="albumHero" class="album-hero" aria-label="Selected Release Details"></section>
+      <!-- Active Album Spotlight Card -->
+      <section id="albumHero" class="obsidian-glass rounded-3xl p-5 sm:p-8 lg:p-9 relative overflow-hidden" aria-label="Selected Release Details"></section>
 
-    <section class="catalog-card" aria-label="Track Catalog">
-      <div class="catalog-header">
-        <h2 id="catalogHeading">Tracklist</h2>
-      </div>
-      <ul id="trackList" class="track-list"></ul>
-    </section>
-  </main>
+      <!-- Tracklist Section -->
+      <section class="obsidian-glass rounded-3xl p-4 sm:p-7 space-y-5" aria-label="Track Catalog">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-100/15 pb-4">
+          <div>
+            <h2 id="catalogHeading" class="font-gothic text-xl sm:text-2xl font-bold text-amber-100 tracking-wide">
+              Tracklist
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-100/65 mt-0.5">
+              Click any track to stream or open its scripture, lyrics &amp; production notes.
+            </p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input
+              id="trackSearchInput"
+              type="search"
+              placeholder="Search tracks or scripture..."
+              aria-label="Filter tracks"
+              class="w-full pl-9 pr-3 py-2 rounded-xl bg-black/60 border border-amber-100/20 text-xs sm:text-sm text-amber-100 placeholder-amber-100/40 focus:outline-none focus:border-amber-200/60"
+            />
+            <svg class="w-4 h-4 text-amber-100/45 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+        </div>
 
-  <!-- Lyrics & Production Notes Drawer -->
+        <ul id="trackList" class="space-y-2.5"></ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Slide-Over Lyrics & Production Notes Drawer -->
   <div id="lyricsDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTrackTitle">
-    <aside class="drawer-panel">
-      <div class="drawer-head">
-        <div>
-          <div id="drawerAlbumMeta" class="brand-eyebrow"></div>
-          <h2 id="drawerTrackTitle" style="font-family:var(--font-heading);font-size:1.3rem;margin-top:2px;"></h2>
-          <div id="drawerSpecs" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--parchment-mid);margin-top:4px;"></div>
+    <aside class="w-full max-w-xl h-full obsidian-glass-strong border-l border-amber-200/25 flex flex-col">
+      <div class="p-5 sm:p-6 border-b border-amber-100/15 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <img id="drawerCoverImg" src="./assets/covers/echoes-of-the-fall/cover.jpg" alt="Track Art" class="w-14 h-14 rounded-xl object-cover border border-amber-200/30 flex-shrink-0 bg-stone-950" />
+          <div class="min-w-0">
+            <div id="drawerAlbumMeta" class="text-[11px] font-bold uppercase tracking-widest text-red-400 truncate"></div>
+            <h2 id="drawerTrackTitle" class="font-gothic text-lg sm:text-xl font-bold text-amber-50 truncate"></h2>
+            <div id="drawerSpecs" class="font-mono-code text-[11px] text-amber-100/65 truncate mt-0.5"></div>
+          </div>
         </div>
-        <button id="closeDrawerBtn" class="p-btn" type="button">Close</button>
+        <button
+          id="closeDrawerBtn"
+          type="button"
+          class="p-2.5 rounded-xl bg-black/50 hover:bg-black/80 border border-amber-100/20 text-amber-100 cursor-pointer flex-shrink-0"
+          aria-label="Close Drawer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
-      <div class="drawer-body">
-        <div>
-          <div class="drawer-section-title">Production &amp; Theological Notes</div>
-          <div id="drawerNotes" class="notes-block"></div>
+
+      <div class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+        <div class="rounded-2xl bg-black/45 border border-amber-100/15 p-4 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-amber-300/80">
+            Production &amp; Theological Notes
+          </div>
+          <div id="drawerNotes" class="text-xs sm:text-sm text-amber-100/80 leading-relaxed"></div>
+          <div id="drawerPaths" class="font-mono-code text-[11px] text-amber-100/45 break-all pt-1"></div>
         </div>
-        <div>
-          <div class="drawer-section-title">Lyrics &amp; Libretto (Parchment Folio)</div>
-          <div id="drawerLyrics" class="lyrics-block"></div>
-        </div>
-        <div>
-          <div class="drawer-section-title">Asset Paths</div>
-          <div id="drawerPaths" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--parchment-muted);word-break:break-all;"></div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-200/85">Lyrics &amp; Libretto (Parchment Folio)</span>
+            <button
+              id="drawerCopyBtn"
+              type="button"
+              class="text-xs px-3 py-1.5 rounded-lg bg-black/50 hover:bg-black/80 border border-amber-100/20 text-amber-100/85 cursor-pointer"
+            >
+              Copy Lyrics
+            </button>
+          </div>
+          <pre id="drawerLyrics" class="whitespace-pre-wrap font-serif-lore text-base sm:text-lg text-amber-50/95 leading-relaxed bg-black/35 border border-amber-100/10 rounded-2xl p-4 sm:p-5"></pre>
         </div>
       </div>
     </aside>
   </div>
 
-  <!-- Persistent Audio Player -->
-  <footer class="player-bar" aria-label="Audio Player">
-    <div class="player-inner">
-      <div class="player-track-info">
-        <img id="playerArt" class="player-art" src="./assets/covers/echoes-of-the-fall/cover.jpg" alt="Current Track Artwork" />
-        <div class="player-meta">
-          <div id="playerTitle" class="player-title">Select a track to stream</div>
-          <div id="playerStatus" class="player-status">Ready · MP3 stream or Drop-A Synth Preview</div>
-        </div>
+  <!-- Persistent Bottom Streaming Audio Player -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 border-t border-amber-200/20 bg-black/85 backdrop-blur-2xl shadow-[0_-18px_45px_rgba(0,0,0,0.88)]" aria-label="Audio Player">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center gap-3 mb-2">
+        <span id="timeCurrent" class="font-mono-code text-[11px] text-amber-100/65 w-10 text-right">0:00</span>
+        <input
+          id="seekSlider"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          class="flex-1 h-1.5 bg-amber-100/15 rounded-lg cursor-pointer"
+          aria-label="Seek audio position"
+        />
+        <span id="timeDuration" class="font-mono-code text-[11px] text-amber-100/65 w-10">0:00</span>
       </div>
 
-      <div class="player-center">
-        <div class="player-buttons">
-          <button id="prevTrackBtn" class="p-btn icon-only" type="button" title="Previous Track" aria-label="Previous Track">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      <div class="flex items-center justify-between gap-4">
+        <!-- Now Playing Info -->
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="relative w-12 h-12 rounded-xl overflow-hidden border border-amber-200/25 flex-shrink-0 bg-stone-950">
+            <img id="playerArt" src="./assets/covers/echoes-of-the-fall/cover.jpg" alt="Current Track Artwork" class="w-full h-full object-cover" />
+          </div>
+          <div class="min-w-0">
+            <div id="playerTitle" class="font-gothic text-sm sm:text-base font-bold text-amber-50 truncate">
+              Select a track to stream
+            </div>
+            <div id="playerStatus" class="player-status text-xs text-amber-100/65 truncate">
+              Ready · MP3 stream or Synth Preview
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Transport Controls -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <button
+            id="prevTrackBtn"
+            type="button"
+            class="p-2.5 rounded-xl text-amber-100/85 hover:text-white hover:bg-white/5 transition cursor-pointer"
+            title="Previous Track"
+            aria-label="Previous Track"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
           </button>
-          <button id="playPauseBtn" class="p-btn play-main" type="button" title="Play / Pause MP3" aria-label="Play MP3">
+
+          <button
+            id="playPauseBtn"
+            type="button"
+            class="accent-btn w-12 h-12 rounded-2xl flex items-center justify-center text-amber-50 cursor-pointer [&_svg]:w-6 [&_svg]:h-6 [&_svg]:fill-current"
+            title="Play / Pause MP3"
+            aria-label="Play MP3"
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
-          <button id="nextTrackBtn" class="p-btn icon-only" type="button" title="Next Track" aria-label="Next Track">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-          </button>
-          <button id="synthToggleBtn" class="p-btn" type="button" title="Preview Web Audio API Drop-A Riff & Synth">Drop-A Synth Preview</button>
-          <button id="playerLyricsBtn" class="p-btn" type="button">Lyrics</button>
-        </div>
-        <div class="scrubber-row">
-          <span id="timeCurrent">0:00</span>
-          <input id="seekSlider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio position" />
-          <span id="timeDuration">0:00</span>
-        </div>
-      </div>
 
-      <div class="player-right">
-        <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--parchment-muted);">VOL</span>
-        <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.85" aria-label="Volume" />
+          <button
+            id="nextTrackBtn"
+            type="button"
+            class="p-2.5 rounded-xl text-amber-100/85 hover:text-white hover:bg-white/5 transition cursor-pointer"
+            title="Next Track"
+            aria-label="Next Track"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+
+          <button
+            id="synthToggleBtn"
+            type="button"
+            class="hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-semibold bg-black/55 hover:bg-black/80 border border-amber-100/20 text-amber-100/85 transition cursor-pointer"
+            title="Preview Web Audio API Riff &amp; Synth"
+          >
+            Synth Preview
+          </button>
+
+          <button
+            id="playerLyricsBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-black/55 hover:bg-black/80 border border-amber-100/20 text-amber-100/85 transition cursor-pointer"
+          >
+            Lyrics
+          </button>
+        </div>
+
+        <!-- Right Volume & Visualizer -->
+        <div class="hidden md:flex items-center justify-end gap-3 flex-1">
+          <div id="visualizerBars" class="flex items-end gap-1 h-5 w-6 opacity-30 transition-opacity">
+            <span class="eq-bar w-1 h-full bg-red-500 rounded-full"></span>
+            <span class="eq-bar w-1 h-full bg-amber-300 rounded-full"></span>
+            <span class="eq-bar w-1 h-full bg-red-500 rounded-full"></span>
+            <span class="eq-bar w-1 h-full bg-amber-200 rounded-full"></span>
+          </div>
+          <svg class="w-4 h-4 text-amber-100/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.02"
+            value="0.85"
+            class="w-24 h-1.5 bg-amber-100/15 rounded-lg cursor-pointer"
+            aria-label="Volume"
+          />
+        </div>
       </div>
     </div>
     <audio id="audioElement" preload="none"></audio>
@@ -1221,177 +602,209 @@
 
   <!-- Studio Release Manager (?studio=1 only) -->
   <div id="studioModalBackdrop" class="studio-modal-backdrop" role="dialog" aria-modal="true" aria-label="Studio Release Manager">
-    <div class="studio-modal">
-      <div class="studio-modal-head">
+    <div class="obsidian-glass-strong w-full max-w-5xl max-h-[90vh] rounded-3xl flex flex-col overflow-hidden border border-amber-200/30">
+      <div class="p-5 sm:p-6 border-b border-amber-100/15 flex items-center justify-between gap-4">
         <div>
-          <div class="brand-eyebrow">?studio=1 · Private Release Console</div>
-          <h2 style="font-family:var(--font-heading);font-size:1.12rem;">Echoes of the Fall — Studio Manager &amp; GitHub Publisher</h2>
+          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">
+            ?studio=1 · Private Release Console
+          </div>
+          <h2 class="font-gothic text-lg sm:text-xl font-bold text-amber-50">
+            Echoes of the Fall — Studio Manager &amp; GitHub Publisher
+          </h2>
         </div>
-        <div style="display:flex;gap:8px;">
-          <button id="resetDraftBtn" class="p-btn" type="button">Reset Draft</button>
-          <button id="closeStudioBtn" class="p-btn play-main" type="button">Close</button>
+        <div class="flex items-center gap-2">
+          <button id="resetDraftBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-black/60 hover:bg-black/90 border border-amber-100/20 text-amber-100 cursor-pointer">
+            Reset Draft
+          </button>
+          <button id="closeStudioBtn" type="button" class="accent-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-50 cursor-pointer">
+            Close
+          </button>
         </div>
       </div>
 
-      <div class="studio-tabs">
-        <button class="studio-tab-btn active" data-tab="editor" type="button">1. Track &amp; Release Editor</button>
-        <button class="studio-tab-btn" data-tab="uploads" type="button">2. Audio &amp; Art Uploaders</button>
-        <button class="studio-tab-btn" data-tab="publish" type="button">3. Export &amp; GitHub Publisher</button>
+      <div class="px-5 sm:px-6 pt-3 border-b border-amber-100/10 flex flex-wrap gap-2 bg-black/35">
+        <button class="studio-tab-btn active px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase tracking-wider border-t border-x border-transparent text-amber-100/75 hover:text-amber-100 cursor-pointer" data-tab="editor" type="button">
+          1. Track &amp; Release Editor
+        </button>
+        <button class="studio-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase tracking-wider border-t border-x border-transparent text-amber-100/75 hover:text-amber-100 cursor-pointer" data-tab="uploads" type="button">
+          2. Audio &amp; Art Uploaders
+        </button>
+        <button class="studio-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase tracking-wider border-t border-x border-transparent text-amber-100/75 hover:text-amber-100 cursor-pointer" data-tab="publish" type="button">
+          3. Export &amp; GitHub Publisher
+        </button>
       </div>
 
-      <div class="studio-body">
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
         <!-- Tab 1: Editor -->
-        <div id="studioPane-editor" class="studio-pane active">
-          <div class="form-grid">
-            <div class="field-group">
-              <label for="studioReleaseSelect">Release</label>
-              <select id="studioReleaseSelect"></select>
+        <div id="studioPane-editor" class="studio-pane active space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="studio-label" for="studioReleaseSelect">Release</label>
+              <select id="studioReleaseSelect" class="studio-input"></select>
             </div>
-            <div class="field-group">
-              <label for="studioTrackSelect">Track</label>
-              <select id="studioTrackSelect"></select>
+            <div>
+              <label class="studio-label" for="studioTrackSelect">Track</label>
+              <select id="studioTrackSelect" class="studio-input"></select>
             </div>
           </div>
 
-          <div class="studio-box">
-            <div class="form-grid">
-              <div class="field-group">
-                <label for="editTrackTitle">Track Title</label>
-                <input id="editTrackTitle" type="text" />
+          <div class="rounded-2xl bg-black/45 border border-amber-100/15 p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="studio-label" for="editTrackTitle">Track Title</label>
+                <input id="editTrackTitle" type="text" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="editTrackScripture">Scripture / Reference</label>
-                <input id="editTrackScripture" type="text" />
+              <div>
+                <label class="studio-label" for="editTrackScripture">Scripture / Reference</label>
+                <input id="editTrackScripture" type="text" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="editTrackBpm">BPM</label>
-                <input id="editTrackBpm" type="number" min="40" max="240" />
+              <div>
+                <label class="studio-label" for="editTrackBpm">BPM</label>
+                <input id="editTrackBpm" type="number" min="40" max="240" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="editTrackKey">Key / Tuning</label>
-                <input id="editTrackKey" type="text" />
+              <div>
+                <label class="studio-label" for="editTrackKey">Key / Mode</label>
+                <input id="editTrackKey" type="text" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="editTrackAudio">Audio Path</label>
-                <input id="editTrackAudio" type="text" />
+              <div>
+                <label class="studio-label" for="editTrackAudio">Audio Path</label>
+                <input id="editTrackAudio" type="text" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="editTrackArtwork">Track Artwork Override (optional)</label>
-                <input id="editTrackArtwork" type="text" placeholder="Leave blank to use album cover.jpg" />
+              <div>
+                <label class="studio-label" for="editTrackArtwork">Track Artwork Override (optional)</label>
+                <input id="editTrackArtwork" type="text" placeholder="Leave blank to use album cover.jpg" class="studio-input" />
               </div>
             </div>
 
-            <div class="field-group" style="margin-top:12px;">
-              <label for="editTrackNotes">Production &amp; Arrangement Notes</label>
-              <textarea id="editTrackNotes"></textarea>
+            <div>
+              <label class="studio-label" for="editTrackNotes">Production &amp; Arrangement Notes</label>
+              <textarea id="editTrackNotes" rows="2" class="studio-input"></textarea>
             </div>
 
-            <div class="field-group" style="margin-top:12px;">
-              <label for="editTrackLyrics">Lyrics</label>
-              <textarea id="editTrackLyrics" style="min-height:170px;"></textarea>
+            <div>
+              <label class="studio-label" for="editTrackLyrics">Lyrics</label>
+              <textarea id="editTrackLyrics" rows="6" class="studio-input font-serif-lore text-sm"></textarea>
             </div>
 
-            <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
-              <button id="saveTrackEditsBtn" class="btn-primary" type="button">Apply Track Changes</button>
-              <button id="addNewTrackBtn" class="btn-ghost" type="button">+ Add Track to Release</button>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="saveTrackEditsBtn" class="accent-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-amber-50 cursor-pointer" type="button">
+                Apply Track Changes
+              </button>
+              <button id="addNewTrackBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-black/60 hover:bg-black/90 border border-amber-100/20 text-amber-100 cursor-pointer" type="button">
+                + Add Track to Release
+              </button>
             </div>
           </div>
         </div>
 
         <!-- Tab 2: Uploaders -->
-        <div id="studioPane-uploads" class="studio-pane">
-          <div class="studio-box">
-            <h3 style="font-family:var(--font-heading);font-size:0.95rem;margin-bottom:8px;">Multi-File Album Audio Batch Uploader</h3>
-            <p style="font-size:0.92rem;color:var(--parchment-mid);margin-bottom:10px;">
-              Targets <code id="batchTargetDir" style="font-family:var(--font-mono);">assets/audio/echoes-of-the-fall/</code>. Selected MP3s are immediately playable in-browser and queued for GitHub publishing.
+        <div id="studioPane-uploads" class="studio-pane space-y-4">
+          <div class="rounded-2xl bg-black/45 border border-amber-100/15 p-5 space-y-3">
+            <h3 class="font-gothic text-base font-bold text-amber-100">Multi-File Album Audio Batch Uploader</h3>
+            <p class="text-xs text-amber-100/70">
+              Targets <code id="batchTargetDir" class="font-mono-code text-amber-300">assets/audio/echoes-of-the-fall/</code>. Selected MP3s are immediately playable in-browser and queued for GitHub publishing.
             </p>
-            <div class="form-grid">
-              <div class="field-group">
-                <label for="batchAlbumSelect">Target Album</label>
-                <select id="batchAlbumSelect"></select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="studio-label" for="batchAlbumSelect">Target Album</label>
+                <select id="batchAlbumSelect" class="studio-input"></select>
               </div>
-              <div class="field-group">
-                <label for="batchAudioInput">Select MP3 Files (multi-select)</label>
-                <input id="batchAudioInput" type="file" accept="audio/mpeg,.mp3" multiple />
-              </div>
-            </div>
-          </div>
-
-          <div class="studio-box">
-            <h3 style="font-family:var(--font-heading);font-size:0.95rem;margin-bottom:8px;">Logo, Album Cover &amp; Track Artwork Uploaders</h3>
-            <div class="form-grid">
-              <div class="field-group">
-                <label for="logoUploadInput">Band Logo (targets assets/logo.png)</label>
-                <input id="logoUploadInput" type="file" accept="image/*" />
-              </div>
-              <div class="field-group">
-                <label for="coverUploadInput">Album Cover (targets assets/covers/&lt;slug&gt;/cover.jpg)</label>
-                <input id="coverUploadInput" type="file" accept="image/*" />
-              </div>
-              <div class="field-group">
-                <label for="trackArtUploadInput">Selected Track Art (targets assets/covers/&lt;slug&gt;/...)</label>
-                <input id="trackArtUploadInput" type="file" accept="image/*" />
+              <div>
+                <label class="studio-label" for="batchAudioInput">Select MP3 Files (multi-select)</label>
+                <input id="batchAudioInput" type="file" accept="audio/mpeg,.mp3" multiple class="block w-full text-xs text-amber-100 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-900 file:text-amber-100 hover:file:bg-red-800 cursor-pointer" />
               </div>
             </div>
           </div>
 
-          <div class="studio-box">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <h3 style="font-family:var(--font-heading);font-size:0.95rem;">Queued Upload Files (<span id="uploadQueueCount">0</span>)</h3>
-              <button id="clearQueueBtn" class="btn-ghost" type="button">Clear Queue</button>
+          <div class="rounded-2xl bg-black/45 border border-amber-100/15 p-5 space-y-3">
+            <h3 class="font-gothic text-base font-bold text-amber-100">Logo, Album Cover &amp; Track Artwork Uploaders</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label class="studio-label" for="logoUploadInput">Band Logo (assets/logo.png)</label>
+                <input id="logoUploadInput" type="file" accept="image/*" class="block w-full text-xs text-amber-100 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-900 file:text-amber-100 hover:file:bg-red-800 cursor-pointer" />
+              </div>
+              <div>
+                <label class="studio-label" for="coverUploadInput">Album Cover (cover.jpg)</label>
+                <input id="coverUploadInput" type="file" accept="image/*" class="block w-full text-xs text-amber-100 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-900 file:text-amber-100 hover:file:bg-red-800 cursor-pointer" />
+              </div>
+              <div>
+                <label class="studio-label" for="trackArtUploadInput">Selected Track Art</label>
+                <input id="trackArtUploadInput" type="file" accept="image/*" class="block w-full text-xs text-amber-100 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-900 file:text-amber-100 hover:file:bg-red-800 cursor-pointer" />
+              </div>
             </div>
-            <ul id="uploadQueueList" class="upload-queue-list"></ul>
+          </div>
+
+          <div class="rounded-2xl bg-black/45 border border-amber-100/15 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-gothic text-base font-bold text-amber-100">Queued Upload Files (<span id="uploadQueueCount">0</span>)</h3>
+              <button id="clearQueueBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/60 hover:bg-black/90 border border-amber-100/20 text-amber-100 cursor-pointer" type="button">
+                Clear Queue
+              </button>
+            </div>
+            <ul id="uploadQueueList" class="space-y-1.5 text-xs text-amber-100/80 font-mono-code"></ul>
           </div>
         </div>
 
         <!-- Tab 3: Export & GitHub Publisher -->
-        <div id="studioPane-publish" class="studio-pane">
-          <div class="studio-box">
-            <h3 style="font-family:var(--font-heading);font-size:0.95rem;margin-bottom:8px;">Local Static Export</h3>
-            <p style="font-size:0.92rem;color:var(--parchment-mid);margin-bottom:10px;">
-              Download the updated catalog JSON or a self-contained <code style="font-family:var(--font-mono);">index.html</code> with your edits baked into <code style="font-family:var(--font-mono);">&lt;script id="releases-data"&gt;</code>.
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button id="exportJsonBtn" class="btn-secondary" type="button">Download releases.json</button>
-              <button id="exportHtmlBtn" class="btn-primary" type="button">Download Updated index.html</button>
+        <div id="studioPane-publish" class="studio-pane space-y-4">
+          <div class="rounded-2xl bg-black/45 border border-amber-100/15 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-gothic text-base font-bold text-amber-100">Local Static Export</h3>
+              <p class="text-xs text-amber-100/70">
+                Download <code class="text-amber-300">releases.json</code> or a self-contained <code class="text-amber-300">index.html</code> with edits baked into <code class="text-amber-300">&lt;script id="releases-data"&gt;</code>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 flex-shrink-0">
+              <button id="exportJsonBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-black/70 hover:bg-black border border-amber-100/25 text-amber-100 cursor-pointer" type="button">
+                Download releases.json
+              </button>
+              <button id="exportHtmlBtn" class="accent-btn px-4 py-2.5 rounded-xl text-xs font-semibold text-amber-50 cursor-pointer" type="button">
+                Download Updated index.html
+              </button>
             </div>
           </div>
 
-          <div class="studio-box">
-            <h3 style="font-family:var(--font-heading);font-size:0.95rem;margin-bottom:8px;">Direct GitHub Publisher (Fine-Grained PAT)</h3>
-            <p style="font-size:0.9rem;color:#f5b7b7;margin-bottom:10px;">
-              Tokens are entered at runtime and never baked into committed code. Use <strong>Batch Multi-File Commit (Git Data API)</strong> to push all queued audio/art files + <code style="font-family:var(--font-mono);">releases.json</code> + <code style="font-family:var(--font-mono);">index.html</code> in one commit.
-            </p>
-            <div class="form-grid">
-              <div class="field-group">
-                <label for="ghOwner">GitHub Owner / Org</label>
-                <input id="ghOwner" type="text" placeholder="your-username" />
+          <div class="rounded-2xl bg-black/45 border border-amber-100/15 p-5 space-y-4">
+            <div>
+              <h3 class="font-gothic text-base font-bold text-amber-100">Direct GitHub Publisher (Fine-Grained PAT)</h3>
+              <p class="text-xs text-red-200/80 mt-1">
+                Tokens are entered at runtime and never baked into committed code. Use <strong>Batch Commit All (Git Data API)</strong> to push all queued audio/art files + <code class="text-amber-300">releases.json</code> + <code class="text-amber-300">index.html</code> in one commit.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="studio-label" for="ghOwner">GitHub Owner / Org</label>
+                <input id="ghOwner" type="text" placeholder="your-username" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="ghRepo">Repository Name</label>
-                <input id="ghRepo" type="text" placeholder="echoes-of-the-fall" />
+              <div>
+                <label class="studio-label" for="ghRepo">Repository Name</label>
+                <input id="ghRepo" type="text" placeholder="echoes-of-the-fall" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="ghBranch">Branch</label>
-                <input id="ghBranch" type="text" value="main" />
+              <div>
+                <label class="studio-label" for="ghBranch">Branch</label>
+                <input id="ghBranch" type="text" value="main" class="studio-input" />
               </div>
-              <div class="field-group">
-                <label for="ghPat">Fine-Grained PAT (Contents: Read &amp; Write)</label>
-                <input id="ghPat" type="password" placeholder="github_pat_..." autocomplete="off" />
+              <div>
+                <label class="studio-label" for="ghPat">Fine-Grained PAT (Contents: Read &amp; Write)</label>
+                <input id="ghPat" type="password" placeholder="github_pat_..." autocomplete="off" class="studio-input" />
               </div>
             </div>
-            <div class="field-group" style="margin-top:10px;">
-              <label for="ghCommitMsg">Commit Message</label>
-              <input id="ghCommitMsg" type="text" value="Update Echoes of the Fall release archive" />
+            <div>
+              <label class="studio-label" for="ghCommitMsg">Commit Message</label>
+              <input id="ghCommitMsg" type="text" value="Update Echoes of the Fall release archive" class="studio-input" />
             </div>
-            <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center;">
-              <button id="ghBatchPublishBtn" class="btn-primary" type="button">Batch Commit All (Git Data API)</button>
-              <button id="ghSingleHtmlBtn" class="btn-secondary" type="button">Single-File Commit index.html (Contents API)</button>
-              <label style="font-size:0.85rem;display:flex;align-items:center;gap:6px;margin-left:auto;">
+            <div class="flex flex-wrap gap-2.5 items-center pt-1">
+              <button id="ghBatchPublishBtn" class="accent-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-amber-50 cursor-pointer" type="button">
+                Batch Commit All (Git Data API)
+              </button>
+              <button id="ghSingleHtmlBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-black/70 hover:bg-black border border-amber-100/25 text-amber-100 cursor-pointer" type="button">
+                Single-File Commit index.html (Contents API)
+              </button>
+              <label class="text-xs text-amber-100/75 flex items-center gap-2 ml-auto cursor-pointer">
                 <input id="ghRememberConfig" type="checkbox" /> Remember repo/owner in browser
               </label>
             </div>
-            <div id="ghPublishLog" class="studio-log" style="margin-top:12px;">Ready to publish.</div>
+            <div id="ghPublishLog" class="whitespace-pre-wrap font-mono-code text-[11px] text-amber-200 bg-black/80 border border-amber-100/15 rounded-xl p-3.5 max-h-48 overflow-y-auto">Ready to publish.</div>
           </div>
         </div>
       </div>
@@ -1411,7 +824,7 @@
       "title": "Echoes of the Fall",
       "slug": "echoes-of-the-fall",
       "genre": "Biblical Progressive / Nu-Metal / Gothic Alternative Metal",
-      "tuning": "Drop A",
+      "tuning": "",
       "runtime": "~36 min",
       "cover": "./assets/covers/echoes-of-the-fall/cover.jpg",
       "description": "A 12-track biblical progressive, nu-metal, and gothic alternative metal concept album tracing humanity's fall in Eden through Old Testament deliverance to the Resurrection.",
@@ -1421,10 +834,10 @@
           "title": "East of Eden",
           "scripture": "Genesis 2–3",
           "bpm": 96,
-          "key": "D minor · Drop A",
+          "key": "D minor",
           "audio": "./assets/audio/echoes-of-the-fall/01_East_of_Eden.mp3",
           "artwork": "",
-          "notes": "Adam and Eve, temptation, fall, shame, exile, and the promised seed crushing the serpent. 96 BPM, D minor, Drop A, male/female duet, haunting piano, rap-metal breakdown at 1:35.",
+          "notes": "Adam and Eve, temptation, fall, shame, exile, and the promised seed crushing the serpent. 96 BPM, D minor, male/female duet, haunting piano, rap-metal breakdown at 1:35.",
           "lyrics": "[Verse / Duet — Genesis 2–3]\nRoots beneath the garden split in crimson and dust,\nA whispered lie, a bitten fruit, a shattered trust.\n\n[Breakdown — 1:35]\nBlame the serpent, blame the skin,\nHide behind the leaves we're stitched within.\nEast of Eden, flaming sword at the gate,\nYet a promised seed will crush the serpent's hate."
         },
         {
@@ -1432,10 +845,10 @@
           "title": "Scarlet in the Ruins",
           "scripture": "Joshua 2, 6",
           "bpm": 100,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/echoes-of-the-fall/02_Scarlet_in_the_Ruins.mp3",
           "artwork": "",
-          "notes": "Rahab, the scarlet cord in the window, and the falling walls of Jericho. 100 BPM, Drop A, female mezzo-soprano lead, seven ram's-horn trumpet motif.",
+          "notes": "Rahab, the scarlet cord in the window, and the falling walls of Jericho. 100 BPM, female mezzo-soprano lead, seven ram's-horn trumpet motif.",
           "lyrics": "[Mezzo-Soprano Lead — Joshua 2 & 6]\nTie the scarlet cord where the watchmen stand,\nSeven trumpets sound across the trembling land.\nWhen the walls of stone come crashing to the dust,\nMercy marks the house that placed in Him its trust."
         },
         {
@@ -1443,10 +856,10 @@
           "title": "The Sword of the Lord",
           "scripture": "Judges 6–7",
           "bpm": 100,
-          "key": "A minor / Phrygian · Drop A",
+          "key": "A minor / Phrygian",
           "audio": "./assets/audio/echoes-of-the-fall/03_The_Sword_of_the_Lord.mp3",
           "artwork": "",
-          "notes": "Gideon's 300 warriors, shattering clay jars, blazing torches, and midnight trumpets. 100 BPM, A minor/Phrygian, Drop A.",
+          "notes": "Gideon's 300 warriors, shattering clay jars, blazing torches, and midnight trumpets. 100 BPM, A minor/Phrygian.",
           "lyrics": "[Battle Cry — Judges 6–7]\nThree hundred torches hidden in the clay,\nBreak the jars at midnight, turn the night to day!\nSound the horn of battle, let the camp divide—\nThe sword of the Lord and of Gideon on our side!"
         },
         {
@@ -1454,7 +867,7 @@
           "title": "Let the Pillars Fall",
           "scripture": "Judges 13–16",
           "bpm": 98,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/echoes-of-the-fall/04_Let_the_Pillars_Fall.mp3",
           "artwork": "",
           "notes": "Samson, chains of bronze, final prayer, and the collapsing stone pillars of the temple.",
@@ -1465,10 +878,10 @@
           "title": "The Stone & The Giant",
           "scripture": "1 Samuel 17",
           "bpm": 98,
-          "key": "Drop A · 7/8 & 4/4",
+          "key": "7/8 & 4/4",
           "audio": "./assets/audio/echoes-of-the-fall/05_Five_Smooth_Stones.mp3",
           "artwork": "",
-          "notes": "David and Goliath, five smooth stones from the brook. Alternates 7/8 and 4/4 at 92–105 BPM half-time groove, Drop A.",
+          "notes": "David and Goliath, five smooth stones from the brook. Alternates 7/8 and 4/4 at 92–105 BPM half-time groove.",
           "lyrics": "[Bridge / Chorus — 1 Samuel 17]\nYou come with sword and spear and shield of brass,\nFive smooth stones from the stream as I pass.\nNo armor fits a boy who trusts His Word—\nBUT THE BATTLE IS THE LORD'S!"
         },
         {
@@ -1476,10 +889,10 @@
           "title": "Answer by Fire",
           "scripture": "1 Kings 18",
           "bpm": 100,
-          "key": "D minor / Phrygian · Drop A",
+          "key": "D minor / Phrygian",
           "audio": "./assets/audio/echoes-of-the-fall/06_Answer_By_Fire.mp3",
           "artwork": "",
-          "notes": "Elijah on Mount Carmel vs. the prophets of Baal, water-soaked altar, and fire falling from heaven. ~100 BPM, D minor/Phrygian, Drop A.",
+          "notes": "Elijah on Mount Carmel vs. the prophets of Baal, water-soaked altar, and fire falling from heaven. ~100 BPM, D minor/Phrygian.",
           "lyrics": "[Refrain — 1 Kings 18]\nPour the water thrice upon the altar stone,\nCall upon your idols—there is no one on their throne.\nGod of Abraham, let the nations see:\nAnswer by fire! Fall upon the sacrifice!"
         },
         {
@@ -1487,10 +900,10 @@
           "title": "Mercy in the Deep",
           "scripture": "Jonah 1–4",
           "bpm": 100,
-          "key": "A minor / Phrygian · Drop A",
+          "key": "A minor / Phrygian",
           "audio": "./assets/audio/echoes-of-the-fall/07_Mercy_in_the_Deep.mp3",
           "artwork": "",
-          "notes": "Fleeing to Tarshish, raging storm, descent into the deep, repentance inside the whale, Nineveh, and God's mercy. ~100 BPM, A minor/Phrygian, Drop A.",
+          "notes": "Fleeing to Tarshish, raging storm, descent into the deep, repentance inside the whale, Nineveh, and God's mercy. ~100 BPM, A minor/Phrygian.",
           "lyrics": "[Verse / Chorus — Jonah 1–4]\nSinking past the roots of mountains in the sea,\nSeaweed wrapped around the prayers inside of me.\nFrom the belly of the grave I lift my eyes—\nSalvation is the Lord's, and mercy never dies."
         },
         {
@@ -1498,7 +911,7 @@
           "title": "The Fourth in the Fire",
           "scripture": "Daniel 3",
           "bpm": 100,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/echoes-of-the-fall/08_The_Fourth_in_the_fire.mp3",
           "artwork": "",
           "notes": "Shadrach, Meshach, and Abednego in the blazing furnace heated seven times hotter.",
@@ -1509,7 +922,7 @@
           "title": "Breath of the Living God",
           "scripture": "Ezekiel 37:1–14",
           "bpm": 98,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/echoes-of-the-fall/09_From_the_Four_Winds.mp3",
           "artwork": "",
           "notes": "Valley of dry bones, sinews and flesh returning, breath of life from the four winds, and restoration.",
@@ -1520,10 +933,10 @@
           "title": "Lions at Daybreak",
           "scripture": "Daniel 6",
           "bpm": 100,
-          "key": "A minor / Phrygian · Drop A",
+          "key": "A minor / Phrygian",
           "audio": "./assets/audio/echoes-of-the-fall/10_Lions_at_Daybreak.mp3",
           "artwork": "",
-          "notes": "Daniel in the lions' den, the angel shutting the lions' mouths, and deliverance at dawn. 100 BPM, A minor/Phrygian, Drop A.",
+          "notes": "Daniel in the lions' den, the angel shutting the lions' mouths, and deliverance at dawn. 100 BPM, A minor/Phrygian.",
           "lyrics": "[Verse / Chorus — Daniel 6]\nWindows open toward Jerusalem at prayer,\nSealed beneath the stone inside the lions' lair.\nAn angel shut their mouths until the morning light—\nNo claw can touch the servant guarded through the night."
         },
         {
@@ -1531,10 +944,10 @@
           "title": "For Such a Time as This (If I Perish)",
           "scripture": "Esther 1–10",
           "bpm": 100,
-          "key": "D minor · Drop A",
+          "key": "D minor",
           "audio": "./assets/audio/echoes-of-the-fall/11_If_I_Perish.mp3",
           "artwork": "",
-          "notes": "Queen Esther risking her life before the king's throne to save her people. 100 BPM, D minor, Drop A, female mezzo-soprano, haunting piano.",
+          "notes": "Queen Esther risking her life before the king's throne to save her people. 100 BPM, D minor, female mezzo-soprano, haunting piano.",
           "lyrics": "[Mezzo-Soprano — Esther 4:14–16]\nFast for me three nights, then I will cross the floor,\nUnsummoned to the scepter behind the golden door.\nFor such a time as this I stand before the throne—\nIf I perish, I perish, I am not my own."
         },
         {
@@ -1542,10 +955,10 @@
           "title": "The Grave Could Not Hold Him (The Borrowed Grave)",
           "scripture": "Matt 27–28 · Mark 15–16 · Luke 23–24 · John 19–20",
           "bpm": 100,
-          "key": "A minor to A major · Drop A",
+          "key": "A minor to A major",
           "audio": "./assets/audio/echoes-of-the-fall/12_The_Borrowed_Grave.mp3",
           "artwork": "",
-          "notes": "Crucifixion and Resurrection of Jesus Christ. ~100 BPM, A minor resolving into triumphant major, Drop A, male and female leads.",
+          "notes": "Crucifixion and Resurrection of Jesus Christ. ~100 BPM, A minor resolving into triumphant major, male and female leads.",
           "lyrics": "[Duet Finale — The Gospels]\nHe only borrowed the grave for three dark days,\nThe veil was torn in two, the stone was rolled away.\nDeath, where is your sting? Grave, where is your claim?\nThe Risen King of Glory lives forevermore to reign!"
         }
       ]
@@ -1557,7 +970,7 @@
       "title": "Out of the Ashes",
       "slug": "out-of-the-ashes",
       "genre": "Dark Alt-Metal / Nu-Metal / Post-Grunge / Gregorian",
-      "tuning": "Drop A",
+      "tuning": "",
       "runtime": "Genesis 4 → Revelation 19",
       "cover": "./assets/covers/out-of-the-ashes/cover.jpg",
       "description": "Charred roots rising into living leaves and blossoms beneath a celestial glow—14 tracks arranged in biblical chronology from Genesis 4 and Job (Track 06) through the Psalms, Acts 16, and the return of the King.",
@@ -1567,7 +980,7 @@
           "title": "Blood Cries from the Ground",
           "scripture": "Genesis 4",
           "bpm": 96,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/Blood cries from the ground.mp3",
           "artwork": "",
           "notes": "Cain and Abel; blood rising from fractured earth, dark atmospheric metal / nu-metal.",
@@ -1578,7 +991,7 @@
           "title": "A Thousand Tongues",
           "scripture": "Genesis 11",
           "bpm": 100,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/A thousand tongues.mp3",
           "artwork": "",
           "notes": "Tower of Babel and confused languages; towering masonry and scattered nations.",
@@ -1589,7 +1002,7 @@
           "title": "The Ram in the Thicket",
           "scripture": "Genesis 22",
           "bpm": 94,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/The ram in the thicket.mp3",
           "artwork": "",
           "notes": "Abraham and Isaac at the stone altar on Moriah with the ram caught in the thicket.",
@@ -1600,7 +1013,7 @@
           "title": "Wrestle with the Light",
           "scripture": "Genesis 32",
           "bpm": 98,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/Wrestle with the light.mp3",
           "artwork": "",
           "notes": "Jacob wrestling through the night in a dark rocky valley beneath a golden celestial sky.",
@@ -1611,7 +1024,7 @@
           "title": "The Dream They Buried",
           "scripture": "Genesis 37–50",
           "bpm": 98,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/The dream they buried.mp3",
           "artwork": "",
           "notes": "Joseph thrown into the pit, torn bloodstained tunic, stars shining through stormy clouds.",
@@ -1622,7 +1035,7 @@
           "title": "When Heaven Falls Silent (Job)",
           "scripture": "Job 1–42",
           "bpm": 92,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/When heaven falls silent.mp3",
           "artwork": "",
           "notes": "Track 06 in biblical chronology. Job sitting in ashes beneath a stormy sky under heavy tribulation.",
@@ -1633,7 +1046,7 @@
           "title": "Between the Waters",
           "scripture": "Exodus 14",
           "bpm": 102,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/Between the waters.mp3",
           "artwork": "",
           "notes": "Moses raising the staff and the parting of the Red Sea.",
@@ -1644,7 +1057,7 @@
           "title": "Break Their Teeth",
           "scripture": "Psalm 58",
           "bpm": 100,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/Break their teeth.mp3",
           "artwork": "",
           "notes": "Dark alt-metal / nu-metal / post-grunge with Gregorian Latin male choir.",
@@ -1655,7 +1068,7 @@
           "title": "You Are the Man",
           "scripture": "2 Samuel 12",
           "bpm": 96,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/You are the man.mp3",
           "artwork": "",
           "notes": "King David confronted and accused by prophet Nathan in the throne room over Bathsheba and Uriah.",
@@ -1666,7 +1079,7 @@
           "title": "In the Presence of My Enemies",
           "scripture": "Psalm 23:5",
           "bpm": 98,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/In the presence of my enemies.mp3",
           "artwork": "",
           "notes": "Psalm / single release; table prepared in the midst of hostility.",
@@ -1677,7 +1090,7 @@
           "title": "Vengeance Is Yours",
           "scripture": "Psalm 37",
           "bpm": 98,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/Vengeance is yours.mp3",
           "artwork": "",
           "notes": "Psalm 37; dark alt-metal / nu-metal / post-grunge with Gregorian chant.",
@@ -1688,7 +1101,7 @@
           "title": "The Book They Buried",
           "scripture": "2 Kings 22",
           "bpm": 96,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/The book they buried.mp3",
           "artwork": "",
           "notes": "King Josiah and the rediscovered Book of the Law / scroll in the temple vault.",
@@ -1699,10 +1112,10 @@
           "title": "Shake the Foundation",
           "scripture": "Acts 16 (Unbound at Midnight)",
           "bpm": 100,
-          "key": "D minor · Drop A",
+          "key": "D minor",
           "audio": "./assets/audio/out-of-the-ashes/Shake the foundation.mp3",
           "artwork": "",
-          "notes": "Paul and Silas in prison. 100 BPM, D minor, Drop A, two contrasting male lead vocalists (Male 1 melodic baritone/tenor, Male 2 aggressive rhythmic/rap alt-metal), heavy chugging guitars, no piano.",
+          "notes": "Paul and Silas in prison. 100 BPM, D minor, two contrasting male lead vocalists (Male 1 melodic baritone/tenor, Male 2 aggressive rhythmic/rap alt-metal), heavy chugging guitars, no piano.",
           "lyrics": "[Intro / Male 1]\nThey locked the doors,\nThey bound our feet.\nBut there's a freedom\nThey cannot keep.\n\n[Verse — Male 2]\nThey tore our robes, they struck us down,\nDragged us bleeding through the town.\nThrew us where the sunlight dies,\nLocked our feet in iron ties.\n\n[Chorus]\nTHOUGH THE DARKNESS CLOSES IN,\nOUR GOD IS WITH US NOW!\nSHAKE THE FOUNDATIONS!\nLET THE CHAINS FALL DOWN!\n\n[Outro]\nUnbound at midnight..."
         },
         {
@@ -1710,10 +1123,10 @@
           "title": "The King Returns",
           "scripture": "Revelation 19",
           "bpm": 104,
-          "key": "Drop A",
+          "key": "",
           "audio": "./assets/audio/out-of-the-ashes/The King returns.mp3",
           "artwork": "",
-          "notes": "Apocalyptic heavy alt-metal / nu-metal / post-grunge cinematic anthem. Drop A, three lead vocalists: Male 1 emotional powerhouse, Male 2 aggressive alt-metal, Female soaring cinematic voice.",
+          "notes": "Apocalyptic heavy alt-metal / nu-metal / post-grunge cinematic anthem. Three lead vocalists: Male 1 emotional powerhouse, Male 2 aggressive alt-metal, Female soaring cinematic voice.",
           "lyrics": "[Intro]\nWe waited through the silence,\nWe stood beneath the weight.\nThe world said we were finished,\nBut we would not break.\nThrough the fire, through the flood,\nThrough the blood and through the dust,\nStill the church remained alive,\nStill we lifted up our eyes.\nWE'VE BEEN WAITING.\nWE'VE BEEN WATCHING.\nNOW THE SKY IS BREAKING OPEN.\n\n[Verse 1]\nEvery crown will hit the ground,\nEvery throne will lose its sound.\nEvery power, every name,\nWill bow before the King who came.\nNo more hiding. No retreat.\nWe have fire beneath our feet.\nThe night is almost over,\nThe dawn is drawing near.\nTHE ONE WE'VE BEEN WAITING FOR IS FINALLY HERE!\n\n[Pre-Chorus]\nLook up! The heavens open!\nHear the sound!\nTHE KING IS COMING DOWN!\n\n[Chorus]\nTHE KING RETURNS! THE KING RETURNS!\nWITH FIRE IN HIS EYES AND HEAVEN IN HIS WAKE!\nTHE KING RETURNS! THE KING RETURNS!\nEVERY KNEE WILL BOW, EVERY CHAIN WILL BREAK!\nWE WERE NOT DEFEATED!\nWE WERE NEVER ALONE!\nTHE KING RETURNS TO TAKE HIS PEOPLE HOME!\nTHE KING RETURNS!\n\n[Verse 2]\nWe carried scars,\nWe carried crosses,\nWe counted every gain as loss.\nBut every tear,\nEvery battle,\nWas building something death can't stop.\nYou thought the church was buried,\nYou thought the flame was gone.\nBut we were forged inside the furnace,\nAND WE'VE BEEN WAITING ALL ALONG!\nWE ARE STILL STANDING!\nSTILL STANDING!\n\n[Bridge]\nAnd every eye will see Him...\nEvery eye will see...\nEvery tongue will know His name...\nEVERY TONGUE WILL KNOW!\nThe One who wore the crown of thorns...\nNOW WEARS THE CROWN OF GLORY!\nThe heavens cry—\nTHE EARTH RESPONDS—\nTHE KING OF KINGS—\nIS COMING!\n\n[Outro]\nDeath is defeated.\nThe grave is empty.\nThe King is here.\nTHE KING IS HERE!\nKING OF KINGS. LORD OF LORDS."
         }
       ]
@@ -1757,7 +1170,10 @@
       const runtimeImageUrls = new Map();
       const uploadQueue = new Map();
 
-      const bgCoverBackdrop = document.getElementById("bgCoverBackdrop");
+      const bgLayerA = document.getElementById("bgLayerA");
+      const bgLayerB = document.getElementById("bgLayerB");
+      let activeBgSlot = "A";
+      let currentBgUrl = "";
       const headerLogoImg = document.getElementById("headerLogoImg");
       const headerLogoFallback = document.getElementById("headerLogoFallback");
       const heroLogoImg = document.getElementById("heroLogoImg");
@@ -1769,6 +1185,8 @@
 
       const lyricsDrawerBackdrop = document.getElementById("lyricsDrawerBackdrop");
       const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      const drawerCoverImg = document.getElementById("drawerCoverImg");
+      const drawerCopyBtn = document.getElementById("drawerCopyBtn");
       const drawerAlbumMeta = document.getElementById("drawerAlbumMeta");
       const drawerTrackTitle = document.getElementById("drawerTrackTitle");
       const drawerSpecs = document.getElementById("drawerSpecs");
@@ -1789,6 +1207,7 @@
       const volumeSlider = document.getElementById("volumeSlider");
       const timeCurrent = document.getElementById("timeCurrent");
       const timeDuration = document.getElementById("timeDuration");
+      const visualizerBars = document.getElementById("visualizerBars");
 
       function resolveImageUrl(path) {
         if (!path) return "";
@@ -1841,13 +1260,25 @@
         playPauseBtn.innerHTML = isPlaying ? PAUSE_ICON_SVG : PLAY_ICON_SVG;
         playPauseBtn.setAttribute("aria-label", isPlaying ? "Pause MP3" : "Play MP3");
         playPauseBtn.title = isPlaying ? "Pause" : "Play MP3";
+        if (visualizerBars) {
+          visualizerBars.style.opacity = isPlaying ? "1" : "0.3";
+        }
       }
 
       function syncBackgroundCover() {
         const rel = getReleaseById(activeReleaseId);
-        if (!rel || !bgCoverBackdrop) return;
+        if (!rel) return;
+        document.body.setAttribute("data-theme", rel.id);
         const coverUrl = resolveImageUrl(rel.cover);
-        bgCoverBackdrop.style.backgroundImage = coverUrl ? `url("${coverUrl}")` : "none";
+        if (!coverUrl || coverUrl === currentBgUrl || !bgLayerA || !bgLayerB) return;
+        currentBgUrl = coverUrl;
+        const incoming = activeBgSlot === "A" ? bgLayerB : bgLayerA;
+        const outgoing = activeBgSlot === "A" ? bgLayerA : bgLayerB;
+        incoming.style.backgroundImage = `url("${coverUrl}")`;
+        void incoming.offsetWidth;
+        incoming.classList.add("is-active");
+        outgoing.classList.remove("is-active");
+        activeBgSlot = activeBgSlot === "A" ? "B" : "A";
       }
 
       function setPlayerStatus(text, isError = false) {
@@ -1856,7 +1287,7 @@
       }
 
       // -----------------------------------------------------------------------
-      // Web Audio API Drop-A Riff & Synth Preview Engine
+      // Web Audio API Riff & Synth Preview Engine
       // -----------------------------------------------------------------------
       const synthEngine = {
         ctx: null,
@@ -1992,7 +1423,7 @@
 
           playerArt.src = getTrackArtwork(release, track);
           playerTitle.textContent = `${track.title} — ${release.title}`;
-          setPlayerStatus(`Drop-A Synth Preview · ${bpm} BPM · ${track.key || "Drop A"}`);
+          setPlayerStatus(`Synth Preview · ${bpm} BPM · ${track.key || "Cinematic Metal"}`);
           synthToggleBtn.classList.add("synth-active");
           synthToggleBtn.textContent = "Stop Synth";
           renderTrackList();
@@ -2007,7 +1438,7 @@
           this.releaseId = null;
           this.trackIndex = -1;
           synthToggleBtn.classList.remove("synth-active");
-          synthToggleBtn.textContent = "Drop-A Synth Preview";
+          synthToggleBtn.textContent = "Synth Preview";
           renderTrackList();
         },
 
@@ -2043,7 +1474,7 @@
           renderTrackList();
         }).catch(() => {
           setPlayButtonState(false);
-          setPlayerStatus(`MP3 not found or blocked (${track.audio}) — use Drop-A Synth Preview`, true);
+          setPlayerStatus(`MP3 not found or blocked (${track.audio}) — use Synth Preview`, true);
           renderTrackList();
         });
 
@@ -2055,7 +1486,7 @@
         const track = release?.tracks[playingRef.trackIndex];
         if (!track) return;
         setPlayButtonState(false);
-        setPlayerStatus(`Missing MP3 (${track.audio}) — use Drop-A Synth Preview or upload in ?studio=1`, true);
+        setPlayerStatus(`Missing MP3 (${track.audio}) — use Synth Preview or upload in ?studio=1`, true);
       });
 
       audioEl.addEventListener("timeupdate", () => {
@@ -2153,12 +1584,28 @@
       function renderReleaseSwitcher() {
         releaseSwitcher.innerHTML = "";
         catalog.releases.forEach((rel) => {
+          const isSelected = rel.id === activeReleaseId;
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `release-tab-btn${rel.id === activeReleaseId ? " active" : ""}`;
+          btn.className = `album-pill ${isSelected ? "active" : ""} rounded-2xl p-3 flex items-center gap-3.5 text-left cursor-pointer group w-full`;
           btn.innerHTML = `
-            <img class="release-tab-thumb" src="${escapeHtml(resolveImageUrl(rel.cover))}" alt="${escapeHtml(rel.title)} cover" />
-            <span>${escapeHtml(rel.title)} (${rel.tracks.length})</span>
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border border-amber-200/25 flex-shrink-0 bg-stone-950 shadow-lg">
+              <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${escapeHtml(resolveImageUrl(rel.cover))}" alt="${escapeHtml(rel.title)} cover" />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest ${isSelected ? "text-amber-300" : "text-amber-100/55"}">
+                  ${escapeHtml(rel.label || "Release")}
+                </span>
+                ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>' : ""}
+              </div>
+              <div class="font-gothic text-base sm:text-lg font-extrabold text-amber-50 truncate">
+                ${escapeHtml(rel.title)}
+              </div>
+              <div class="text-xs text-amber-100/65 truncate">
+                ${rel.tracks.length} Tracks · ${escapeHtml(rel.runtime || "")}
+              </div>
+            </div>
           `;
           btn.addEventListener("click", () => {
             activeReleaseId = rel.id;
@@ -2173,25 +1620,44 @@
         const rel = getReleaseById(activeReleaseId);
         if (!rel) return;
         albumHero.innerHTML = `
-          <div class="hero-cover-frame">
-            <img src="${escapeHtml(resolveImageUrl(rel.cover))}" alt="${escapeHtml(rel.title)} Album Cover" />
-          </div>
-          <div class="hero-info">
-            <div>
-              <div class="hero-kicker-row">
-                <span class="hero-kicker-badge">${escapeHtml(rel.label)}</span>
-                <span class="hero-kicker-sub">${rel.tracks.length} Tracks · ${escapeHtml(rel.runtime)}</span>
-              </div>
-              <h2 class="hero-title">${escapeHtml(rel.title)}</h2>
-              <p class="hero-subtitle">${escapeHtml(rel.description)}</p>
-              <div class="hero-specs">
-                <span class="spec-chip">${escapeHtml(rel.tuning)}</span>
-                <span class="spec-chip">${escapeHtml(rel.genre)}</span>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
+            <div class="lg:col-span-4 flex justify-center">
+              <div class="relative group w-full max-w-[300px] sm:max-w-[330px] aspect-square rounded-2xl overflow-hidden border-2 border-amber-200/30 shadow-[0_24px_60px_rgba(0,0,0,0.88)] bg-stone-950">
+                <img src="${escapeHtml(resolveImageUrl(rel.cover))}" alt="${escapeHtml(rel.title)} Album Cover" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 ring-1 ring-inset ring-amber-100/20 rounded-2xl pointer-events-none"></div>
+                <button
+                  id="heroStudioCoverBtn"
+                  type="button"
+                  class="studio-only-flex hidden absolute inset-x-3 bottom-3 py-2.5 px-3 rounded-xl bg-black/85 hover:bg-red-950/95 text-amber-100 border border-amber-200/35 text-xs font-semibold tracking-wide items-center justify-center gap-2 backdrop-blur-md transition cursor-pointer"
+                >
+                  <span>Replace Album Cover</span>
+                </button>
               </div>
             </div>
-            <div class="hero-actions">
-              <button id="heroPlayAlbumBtn" class="btn-primary" type="button">Stream Track 01 (MP3)</button>
-              <button id="heroSynthAlbumBtn" class="btn-secondary" type="button">Drop-A Synth Preview</button>
+            <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-red-950/80 text-amber-200 border border-amber-200/25">${escapeHtml(rel.label)}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium text-amber-100/80 bg-black/45 border border-amber-100/15">${rel.tracks.length} Tracks · ${escapeHtml(rel.runtime)}</span>
+                ${rel.genre ? `<span class="px-3 py-1 rounded-full text-xs font-medium text-amber-100/75 bg-black/45 border border-amber-100/15">${escapeHtml(rel.genre)}</span>` : ""}
+              </div>
+              <h1 class="font-gothic text-3xl sm:text-4xl lg:text-5xl font-black tracking-wide text-amber-50 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+                ${escapeHtml(rel.title)}
+              </h1>
+              <p class="font-serif-lore text-lg sm:text-xl text-amber-100/85 leading-relaxed max-w-3xl mx-auto lg:mx-0">
+                ${escapeHtml(rel.description)}
+              </p>
+              <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <button id="heroPlayAlbumBtn" class="accent-btn px-6 py-3.5 rounded-2xl text-sm font-bold tracking-wider uppercase text-amber-50 flex items-center gap-2.5 cursor-pointer" type="button">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Stream Track 01 (MP3)</span>
+                </button>
+                <button id="heroSynthAlbumBtn" class="px-5 py-3.5 rounded-2xl text-sm font-semibold tracking-wider uppercase text-amber-100 bg-black/55 hover:bg-black/80 border border-amber-100/25 flex items-center gap-2 transition cursor-pointer" type="button">
+                  <span>Synth Preview</span>
+                </button>
+                <button id="heroLyricsBtn" class="px-5 py-3.5 rounded-2xl text-sm font-semibold tracking-wider uppercase text-amber-200/90 bg-black/40 hover:bg-black/70 border border-amber-100/15 flex items-center gap-2 transition cursor-pointer" type="button">
+                  <span>Liner Notes &amp; Lyrics</span>
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -2199,6 +1665,14 @@
         document.getElementById("heroSynthAlbumBtn").addEventListener("click", () => {
           if (rel.tracks[0]) synthEngine.start(rel, rel.tracks[0], 0);
         });
+        document.getElementById("heroLyricsBtn").addEventListener("click", () => openLyricsDrawer(rel.id, 0));
+        const studioCoverBtn = document.getElementById("heroStudioCoverBtn");
+        if (studioCoverBtn) {
+          studioCoverBtn.addEventListener("click", () => {
+            openStudioBtn.click();
+            document.querySelector('.studio-tab-btn[data-tab="uploads"]')?.click();
+          });
+        }
       }
 
       function renderTrackList() {
@@ -2208,30 +1682,47 @@
         trackList.innerHTML = "";
 
         const q = filterQuery.trim().toLowerCase();
-        rel.tracks.forEach((track, idx) => {
-          const hay = `${track.title} ${track.scripture} ${track.notes} ${track.lyrics}`.toLowerCase();
-          if (q && !hay.includes(q)) return;
+        const filtered = rel.tracks
+          .map((track, idx) => ({ track, idx }))
+          .filter(({ track }) => {
+            if (!q) return true;
+            const hay = `${track.title} ${track.scripture} ${track.notes} ${track.lyrics}`.toLowerCase();
+            return hay.includes(q);
+          });
 
+        if (filtered.length === 0) {
+          trackList.innerHTML = `<li class="text-center py-10 text-sm text-amber-100/60">No tracks match "${escapeHtml(filterQuery)}".</li>`;
+          return;
+        }
+
+        filtered.forEach(({ track, idx }) => {
           const isMp3Active = playingRef.releaseId === rel.id && playingRef.trackIndex === idx;
           const isSynthActive = synthEngine.active && synthEngine.releaseId === rel.id && synthEngine.trackIndex === idx;
+          const isCurrent = isMp3Active || isSynthActive;
 
           const li = document.createElement("li");
-          li.className = `track-row${isMp3Active || isSynthActive ? " is-playing" : ""}`;
+          li.className = `track-row${isCurrent ? " is-playing" : ""} rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4`;
           li.innerHTML = `
-            <div class="track-num">${String(track.number).padStart(2, "0")}</div>
-            <img class="track-art-thumb" src="${escapeHtml(getTrackArtwork(rel, track))}" alt="${escapeHtml(track.title)} artwork" />
-            <div class="track-main">
-              <div class="track-title-line">
-                <span class="track-title">${escapeHtml(track.title)}</span>
-                <span class="track-scripture">${escapeHtml(track.scripture || "Scripture")}</span>
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+              <div class="w-7 text-center flex-shrink-0 font-mono-code text-xs sm:text-sm font-bold ${isCurrent ? "text-amber-300" : "text-amber-100/50"}">
+                ${isCurrent && (!audioEl.paused || isSynthActive) ? "▶" : String(track.number).padStart(2, "0")}
               </div>
-              <div class="track-sub">${escapeHtml(track.notes || "")}</div>
-              <div class="track-path-hint">${escapeHtml(track.audio)} · ${track.bpm || 100} BPM · ${escapeHtml(track.key || "Drop A")}</div>
+              <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border border-amber-200/20 flex-shrink-0 bg-stone-950">
+                <img class="w-full h-full object-cover" src="${escapeHtml(getTrackArtwork(rel, track))}" alt="${escapeHtml(track.title)} artwork" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-gothic text-sm sm:text-base font-bold text-amber-50 truncate">${escapeHtml(track.title)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-black/55 text-amber-200/85 border border-amber-100/15">${escapeHtml(track.scripture || "Scripture")}</span>
+                </div>
+                <p class="text-xs text-amber-100/65 truncate mt-0.5">${escapeHtml(track.notes || "")}</p>
+                <div class="font-mono-code text-[10px] text-amber-100/45 truncate mt-0.5">${escapeHtml(track.audio)} · ${track.bpm || 100} BPM${track.key ? ` · ${escapeHtml(track.key)}` : ""}</div>
+              </div>
             </div>
-            <div class="track-controls">
-              <button class="btn-icon play-btn" type="button">${isMp3Active && !audioEl.paused ? "Playing" : "Play MP3"}</button>
-              <button class="btn-icon synth-btn${isSynthActive ? " active" : ""}" type="button">${isSynthActive ? "Stop Synth" : "Synth"}</button>
-              <button class="btn-icon notes-btn" type="button">Lyrics &amp; Notes</button>
+            <div class="flex items-center gap-2 flex-shrink-0 pl-10 sm:pl-0">
+              <button class="play-btn px-3 py-2 rounded-xl text-xs font-semibold ${isMp3Active && !audioEl.paused ? "accent-btn text-amber-50" : "bg-black/55 hover:bg-black/85 border border-amber-100/20 text-amber-100/90"} transition cursor-pointer" type="button">${isMp3Active && !audioEl.paused ? "Playing" : "Play MP3"}</button>
+              <button class="synth-btn px-3 py-2 rounded-xl text-xs font-semibold bg-black/55 hover:bg-black/85 border border-amber-100/20 text-amber-100/85 transition cursor-pointer${isSynthActive ? " synth-active" : ""}" type="button">${isSynthActive ? "Stop Synth" : "Synth"}</button>
+              <button class="notes-btn px-3 py-2 rounded-xl text-xs font-semibold bg-black/55 hover:bg-black/85 border border-amber-100/20 text-amber-100/90 transition cursor-pointer" type="button">Lyrics &amp; Notes</button>
             </div>
           `;
 
@@ -2265,13 +1756,28 @@
         if (!rel || !track) return;
 
         drawerRef = { releaseId: rel.id, trackIndex };
+        if (drawerCoverImg) {
+          drawerCoverImg.src = getTrackArtwork(rel, track);
+        }
         drawerAlbumMeta.textContent = `${rel.title} · Track ${String(track.number).padStart(2, "0")}`;
         drawerTrackTitle.textContent = track.title;
-        drawerSpecs.textContent = `${track.scripture || ""} · ${track.bpm || 100} BPM · ${track.key || "Drop A"}`;
+        drawerSpecs.textContent = `${track.scripture || ""} · ${track.bpm || 100} BPM${track.key ? ` · ${track.key}` : ""}`;
         drawerNotes.textContent = track.notes || "No production notes entered.";
         drawerLyrics.textContent = track.lyrics || "No lyrics entered yet.";
         drawerPaths.textContent = `Audio: ${track.audio} | Art: ${track.artwork || rel.cover}`;
         lyricsDrawerBackdrop.classList.add("open");
+      }
+
+      if (drawerCopyBtn) {
+        drawerCopyBtn.addEventListener("click", () => {
+          const text = drawerLyrics.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              drawerCopyBtn.textContent = "Copied!";
+              setTimeout(() => { drawerCopyBtn.textContent = "Copy Lyrics"; }, 1800);
+            }).catch(() => {});
+          }
+        });
       }
 
       function closeLyricsDrawer() {
@@ -2522,7 +2028,7 @@
             title: `New Track ${nextNum}`,
             scripture: "",
             bpm: 100,
-            key: "Drop A",
+            key: "",
             audio: `./assets/audio/${rel.slug}/${String(nextNum).padStart(2, "0")}_New_Track.mp3`,
             artwork: "",
             notes: "",
