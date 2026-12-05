@@ -1,6 +1,6 @@
 {
   "artist": "Echoes of the Fall",
-  "updatedAt": "2026-12-05T06:08:42.578Z",
+  "updatedAt": "2026-12-05T08:01:54.950Z",
   "albums": {
     "out-of-the-ashes": {
       "id": "out-of-the-ashes",
@@ -31,7 +31,7 @@
       "title": "Blood Cries from the Ground",
       "scripture": "Genesis 4 — Cain & Abel",
       "duration": "3:42",
-      "audioPath": "assets/audio/Blood cries from the ground.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/Blood cries from the ground.mp3",
       "riffRoot": 55,
       "tempo": 96,
       "lyrics": "Two altars raised beneath a darkening sky.\nOne offering accepted, one heart consumed by envy.\n\n\"The voice of your brother's blood cries out to Me from the ground.\"\n\n[Production Note: Drop A heavy progressive opener picking up immediately after East of Eden.]"
@@ -43,7 +43,7 @@
       "title": "A Thousand Tongues",
       "scripture": "Genesis 11 — The Tower of Babel",
       "duration": "3:08",
-      "audioPath": "assets/audio/A thousand tongues.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/A thousand tongues.mp3",
       "riffRoot": 58.27,
       "tempo": 102,
       "lyrics": "Brick by brick we built a monument to pride,\nReaching for a heaven we could never claim.\nThen the sky split wide and the stone gave way—\nA thousand tongues scattered across the dust."
@@ -55,7 +55,7 @@
       "title": "The Ram in the Thicket",
       "scripture": "Genesis 22 — Abraham & Isaac on Moriah",
       "duration": "3:28",
-      "audioPath": "assets/audio/The ram in the thicket.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/The ram in the thicket.mp3",
       "riffRoot": 51.91,
       "tempo": 94,
       "lyrics": "Wood upon his shoulders, fire in the father's hand.\n\"Where is the lamb for the offering?\"\n\"God Himself will provide the lamb, my son.\"\nMercy caught in the thorns on Mount Moriah."
@@ -67,7 +67,7 @@
       "title": "Wrestle with the Light",
       "scripture": "Genesis 32 — Jacob at Peniel",
       "duration": "3:16",
-      "audioPath": "assets/audio/Wrestle with the light.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/Wrestle with the light.mp3",
       "riffRoot": 55,
       "tempo": 100,
       "lyrics": "Alone by the river before the break of dawn,\nWrestling through the shadows till the night is gone.\n\"I will not let You go unless You bless me!\"\nWounded in the dark, renamed by the light."
@@ -79,7 +79,7 @@
       "title": "The Dream They Buried",
       "scripture": "Genesis 37 — Joseph in the Pit",
       "duration": "3:05",
-      "audioPath": "assets/audio/The dream they buried.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/The dream they buried.mp3",
       "riffRoot": 49,
       "tempo": 98,
       "lyrics": "A bloodstained coat left in the dirt,\nBrothers walking away into the storm.\nYou threw the dreamer in the pit—\nBut you could never bury what heaven spoke."
@@ -91,7 +91,7 @@
       "title": "When Heaven Falls Silent",
       "scripture": "Book of Job — Trials & Endurance",
       "duration": "3:04",
-      "audioPath": "assets/audio/When heaven falls silent.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/When heaven falls silent.mp3",
       "riffRoot": 46.25,
       "tempo": 90,
       "lyrics": "Sitting in the ashes beneath a storm-torn sky,\nEvery answer stripped away, every comfort gone.\nThough He slay me, yet will I trust in Him—\nEven when heaven falls silent."
@@ -103,7 +103,7 @@
       "title": "Between the Waters",
       "scripture": "Exodus 14 — Crossing the Red Sea",
       "duration": "3:12",
-      "audioPath": "assets/audio/Between the waters.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/Between the waters.mp3",
       "riffRoot": 55,
       "tempo": 104,
       "lyrics": "Pharaoh's chariots thundering behind,\nAn impossible sea roaring ahead.\nStand still and see the salvation of the Lord—\nDry ground opens between the walls of water."
@@ -115,7 +115,7 @@
       "title": "Break Their Teeth",
       "scripture": "Psalm 3 / Psalm 58 — Imprecatory Cry",
       "duration": "3:09",
-      "audioPath": "assets/audio/Break their teeth.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/Break their teeth.mp3",
       "riffRoot": 51.91,
       "tempo": 106,
       "lyrics": "[GREGORIAN CHOIR]\nContere dentes eorum, Deus.\n\n[CHORUS]\nBREAK THEIR TEETH, O GOD!\nTear the weapons from their mouths!\nBREAK THEIR TEETH, O GOD!\nLet their venom die out!"
@@ -127,7 +127,7 @@
       "title": "You Are the Man",
       "scripture": "2 Samuel 12 — Nathan Confronts David",
       "duration": "3:35",
-      "audioPath": "assets/audio/You are the man.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/You are the man.mp3",
       "riffRoot": 49,
       "tempo": 96,
       "lyrics": "Inside the stone throne room, the parable is spoken.\nThe king burns with anger against a guilty shadow—\nUntil the prophet points his hand and shatters the silence:\n\"YOU ARE THE MAN!\""
@@ -139,7 +139,7 @@
       "title": "In the Presence of My Enemies",
       "scripture": "Psalm 23 — Though I Walk",
       "duration": "3:14",
-      "audioPath": "assets/audio/In the presence of my enemies.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/In the presence of my enemies.mp3",
       "riffRoot": 55,
       "tempo": 98,
       "lyrics": "[GREGORIAN CHOIR]\nDominus pascit me, nihil mihi deerit.\nEtiam si ambulavero in valle mortis, non timebo malum.\n\n[CHORUS]\nTHOUGH I WALK THROUGH THE VALLEY, I WILL FEAR NO EVIL!\nTHOUGH THE NIGHT SURROUNDS ME, I KNOW YOU ARE WITH ME!\nYOUR ROD — YOUR STAFF — THEY COMFORT ME!\nI WILL NOT BREAK, I WILL NOT FALL — YOU ARE WITH ME!"
@@ -151,7 +151,7 @@
       "title": "Vengeance Is Yours",
       "scripture": "Psalm 37 / Romans 12 — Waiting on Justice",
       "duration": "3:15",
-      "audioPath": "assets/audio/Vengeance is yours.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/Vengeance is yours.mp3",
       "riffRoot": 58.27,
       "tempo": 100,
       "lyrics": "Do not fret when the wicked prosper in the dark,\nLay down the blade of bitterness and stand your ground.\nJustice belongs to the throne above—\nVengeance is Yours, O Lord."
@@ -163,7 +163,7 @@
       "title": "The Book They Buried",
       "scripture": "2 Kings 22 — King Josiah & the Law",
       "duration": "3:31",
-      "audioPath": "assets/audio/The book they buried.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/The book they buried.mp3",
       "riffRoot": 55,
       "tempo": 100,
       "lyrics": "Beneath the dust of a forgotten temple vault,\nThe scroll is unrolled and the king tears his robes.\nTear down the high places, shatter every idol—\nThe Word they buried still burns like fire."
@@ -175,7 +175,7 @@
       "title": "Shake the Foundation",
       "scripture": "Acts 16 — Paul & Silas at Midnight",
       "duration": "3:04",
-      "audioPath": "assets/audio/Shake the foundation.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/Shake the foundation.mp3",
       "riffRoot": 55,
       "tempo": 108,
       "lyrics": "[CHORUS]\nTHOUGH THE DARKNESS CLOSES IN, OUR GOD IS WITH US NOW!\nSHAKE THE FOUNDATIONS! LET THE CHAINS FALL DOWN!\n\n[OUTRO]\nUnbound at midnight..."
@@ -187,7 +187,7 @@
       "title": "The King Returns",
       "scripture": "Revelation 19–22 — The Second Coming",
       "duration": "3:24",
-      "audioPath": "assets/audio/The King returns.mp3",
+      "audioPath": "assets/audio/out-of-the-ashes/The King returns.mp3",
       "riffRoot": 55,
       "tempo": 100,
       "lyrics": "[CHORUS — ALL THREE VOCALISTS]\nTHE KING RETURNS! THE KING RETURNS!\nWITH FIRE IN HIS EYES AND HEAVEN IN HIS WAKE!\nTHE KING RETURNS! THE KING RETURNS!\nEVERY KNEE WILL BOW, EVERY CHAIN WILL BREAK!\nWE WERE NOT DEFEATED! WE WERE NEVER ALONE!\nTHE KING RETURNS TO TAKE HIS PEOPLE HOME!\n\n[OUTRO]\nDeath is defeated. The grave is empty. The King is here.\nKING OF KINGS. LORD OF LORDS."
